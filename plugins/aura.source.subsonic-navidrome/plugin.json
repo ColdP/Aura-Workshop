@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "aura.source.subsonic-navidrome",
+  "name": "Subsonic / Navidrome 私人曲库",
+  "summary": "连接 Navidrome、Airsonic、Gonic 等 OpenSubsonic 服务，支持曲库检索与无损流式播放",
+  "description": "通过标准 OpenSubsonic / Subsonic REST API 接入你的自建音乐服务器。启用后点击「配置音源」填写服务器地址与账号密码，即可在 Aura 工坊音源浏览页中直接检索歌曲、加载封面并推送到 Aura Player 队列播放。",
+  "category": "SOURCE",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minAppVersion": "1.0.0",
+  "author": "Aura Team",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/ColdP/Aura-Workshop",
+  "changelog": "初始发布：支持 OpenSubsonic search3、流式直链与专辑封面解析。",
+  "tags": ["Subsonic", "Navidrome", "私人曲库", "NAS"],
+  "i18n": {
+    "en": {
+      "name": "Subsonic / Navidrome Library",
+      "summary": "Connect Navidrome, Airsonic, or Gonic servers for search and lossless streaming",
+      "description": "Integrates OpenSubsonic / Subsonic REST API servers. Configure your server URL and credentials to search tracks, load cover art, and stream directly in Aura Player."
+    },
+    "ja": {
+      "name": "Subsonic / Navidrome ライブラリ",
+      "summary": "Navidrome や OpenSubsonic サーバーに接続し、検索とロスレス再生に対応",
+      "description": "OpenSubsonic / Subsonic REST API に対応した個人音楽サーバーを接続し、Aura Player で直接検索・再生できます。"
+    }
+  },
+  "payload": {
+    "source": {
+      "providerId": "subsonic",
+      "protocol": "SUBSONIC",
+      "displayName": "Subsonic / Navidrome",
+      "baseUrl": "",
+      "capabilities": ["search", "stream", "artwork"],
+      "auth": {
+        "type": "SUBSONIC_QUERY",
+        "fields": ["baseUrl", "username", "password"]
+      },
+      "endpoints": {
+        "searchPath": "/rest/search3.view",
+        "streamPath": "/rest/stream.view",
+        "coverArtPath": "/rest/getCoverArt.view"
+      }
+    }
+  }
+}

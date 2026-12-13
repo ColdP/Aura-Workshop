@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "aura.source.http-json-bridge",
+  "name": "通用第三方音源适配器 (HTTP JSON)",
+  "summary": "通过声明式 JSON 端点映射对接自定义音乐 API、歌单聚合服务或自建解析接口",
+  "description": "面向高级用户与第三方音源开发者的通用 HTTP JSON 音源适配器。支持自定义搜索接口路径、JSON 字段映射（resultPath / fieldMap）、播放直链模板与 Bearer Token 请求头鉴权。",
+  "category": "SOURCE",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minAppVersion": "1.0.0",
+  "author": "Aura Team",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/ColdP/Aura-Workshop",
+  "changelog": "初始发布：支持声明式 HTTP JSON 搜索与流地址解析。",
+  "tags": ["HTTP API", "自定义音源", "解析器"],
+  "i18n": {
+    "en": {
+      "name": "Universal HTTP JSON Source Bridge",
+      "summary": "Connect custom music APIs or self-hosted resolvers via declarative JSON mapping",
+      "description": "Flexible declarative HTTP/JSON adapter supporting configurable search endpoints, JSON field mappings, stream URL templates, and Bearer token authentication."
+    },
+    "ja": {
+      "name": "汎用 HTTP JSON 音源アダプター",
+      "summary": "宣言的 JSON マッピングでカスタム音楽 API や自前リゾルバーを接続",
+      "description": "検索エンドポイント、JSON フィールドマッピング、ストリーム URL テンプレートを自由に構成できる汎用音源プラグインです。"
+    }
+  },
+  "payload": {
+    "source": {
+      "providerId": "http-json-bridge",
+      "protocol": "HTTP_JSON",
+      "displayName": "HTTP JSON Bridge",
+      "baseUrl": "",
+      "capabilities": ["search", "stream"],
+      "auth": {
+        "type": "BEARER",
+        "headerName": "Authorization",
+        "fields": ["baseUrl", "token"]
+      },
+      "endpoints": {
+        "searchPath": "/api/search?q={query}",
+        "streamUrlTemplate": "{baseUrl}/api/stream/{id}",
+        "resultPath": "data.items",
+        "fieldMap": {
+          "id": "id",
+          "title": "title",
+          "artist": "artist",
+          "album": "album",
+          "durationMs": "durationMs",
+          "artworkUrl": "artwork",
+          "streamUrl": "streamUrl"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "repository": {
+    "id": "official-aura-workshop",
+    "name": "Aura 官方插件仓库",
+    "description": "Aura Player 官方维护的音效调校、界面主题、歌词视觉与语言扩展仓库",
+    "homepage": "https://github.com/ColdP/Aura-Workshop",
+    "maintainer": "ColdP",
+    "updatedAt": "2026-12-13"
+  },
+  "plugins": [
+    {
+      "id": "aura.source.subsonic-navidrome",
+      "name": "Subsonic / Navidrome 私人曲库",
+      "summary": "连接 Navidrome、Airsonic、Gonic 等 OpenSubsonic 服务，支持曲库检索与无损流式播放",
+      "category": "SOURCE",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Aura Team",
+      "verified": true,
+      "sizeBytes": 1620,
+      "tags": ["Subsonic", "Navidrome", "私人曲库"],
+      "i18n": {
+        "en": {
+          "name": "Subsonic / Navidrome Library",
+          "summary": "Connect Navidrome, Airsonic, or Gonic servers for search and lossless streaming"
+        },
+        "ja": {
+          "name": "Subsonic / Navidrome ライブラリ",
+          "summary": "Navidrome や OpenSubsonic サーバーに接続し、検索とロスレス再生に対応"
+        }
+      },
+      "manifestPath": "plugins/aura.source.subsonic-navidrome/plugin.json"
+    },
+    {
+      "id": "aura.source.webdav-alist",
+      "name": "WebDAV / Alist 私人音源",
+      "summary": "挂载 Alist 与标准 WebDAV 音频目录，自动筛选 FLAC / MP3 / M4A 并流式播放",
+      "category": "SOURCE",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Aura Team",
+      "verified": true,
+      "sizeBytes": 1540,
+      "tags": ["WebDAV", "Alist", "NAS"],
+      "i18n": {
+        "en": {
+          "name": "WebDAV / Alist Audio Source",
+          "summary": "Mount Alist or WebDAV audio folders and stream FLAC, MP3, and M4A tracks"
+        },
+        "ja": {
+          "name": "WebDAV / Alist オーディオ音源",
+          "summary": "Alist や WebDAV フォルダをマウントして FLAC / MP3 / M4A をストリーミング再生"
+        }
+      },
+      "manifestPath": "plugins/aura.source.webdav-alist/plugin.json"
+    },
+    {
+      "id": "aura.source.http-json-bridge",
+      "name": "通用第三方音源适配器 (HTTP JSON)",
+      "summary": "通过声明式 JSON 端点映射对接自定义音乐 API、歌单聚合服务或自建解析接口",
+      "category": "SOURCE",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Aura Team",
+      "verified": true,
+      "sizeBytes": 1820,
+      "tags": ["HTTP API", "自定义音源", "解析器"],
+      "i18n": {
+        "en": {
+          "name": "Universal HTTP JSON Source Bridge",
+          "summary": "Connect custom music APIs or self-hosted resolvers via declarative JSON mapping"
+        },
+        "ja": {
+          "name": "汎用 HTTP JSON 音源アダプター",
+          "summary": "宣言的 JSON マッピングでカスタム音楽 API や自前リゾルバーを接続"
+        }
+      },
+      "manifestPath": "plugins/aura.source.http-json-bridge/plugin.json"
+    },
+    {
+      "id": "aura.dsp.harman-studio",
+      "name": "哈曼曲线与监听调校",
+      "summary": "内置哈曼 2018 头戴、2019 入耳与近场监听 3 套参量均衡器预设",
+      "category": "AUDIO",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Aura Team",
+      "verified": true,
+      "sizeBytes": 2650,
+      "tags": ["PEQ", "哈曼", "监听"],
+      "i18n": {
+        "en": {
+          "name": "Harman & Studio Tuning",
+          "summary": "3 parametric EQ presets: Harman OE 2018, Harman IE 2019, and Studio Nearfield"
+        },
+        "ja": {
+          "name": "ハーマン＆スタジオチューニング",
+          "summary": "ハーマン曲線2018/2019とニアフィールドモニターの3つのPEQプリセット"
+        }
+      },
+      "manifestPath": "plugins/aura.dsp.harman-studio/plugin.json"
+    },
+    {
+      "id": "aura.dsp.acg-vocal-suite",
+      "name": "ACG 人声与氛围调音套件",
+      "summary": "针对日系女声、City Pop 与交响原声优化的 3 套 DSP 声场预设",
+      "category": "AUDIO",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Aura Team",
+      "verified": true,
+      "sizeBytes": 2720,
+      "tags": ["人声", "ACG", "声场"],
+      "i18n": {
+        "en": {
+          "name": "ACG Vocal & Stage Suite",
+          "summary": "3 DSP stage presets crafted for clear vocals, City Pop, and orchestral OST"
+        },
+        "ja": {
+          "name": "ACG ボーカル＆音場スイート",
+          "summary": "透明感のあるボーカル、シティポップ、オーケストラ向けの3つのDSPプリセット"
+        }
+      },
+      "manifestPath": "plugins/aura.dsp.acg-vocal-suite/plugin.json"
+    },
+    {
+      "id": "aura.theme.aurora-glass",
+      "name": "极光流体毛玻璃主题",
+      "summary": "极光流动背景、高光进度条与封面取色发光挖孔光环一键搭配",
+      "category": "THEME",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Aura Team",
+      "verified": true,
+      "sizeBytes": 1280,
+      "tags": ["极光", "光环", "主题"],
+      "i18n": {
+        "en": {
+          "name": "Aurora Fluid Glass Theme",
+          "summary": "Aurora blur playback backdrop paired with Hyper glow progress and cover-tinted ring"
+        },
+        "ja": {
+          "name": "オーロラ流体ガラステーマ",
+          "summary": "オーロラブラー背景、ハイパー発光プログレス、カバー連動リングの組み合わせ"
+        }
+      },
+      "manifestPath": "plugins/aura.theme.aurora-glass/plugin.json"
+    },
+    {
+      "id": "aura.theme.tokyo-night",
+      "name": "东京夜雨氛围主题",
+      "summary": "东京都市夜景歌词背景、细雨粒子动效与霓虹紫挖孔光环",
+      "category": "THEME",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Aura Team",
+      "verified": true,
+      "sizeBytes": 1340,
+      "tags": ["东京夜景", "雨雪", "霓虹"],
+      "i18n": {
+        "en": {
+          "name": "Tokyo Night Rain Atmosphere",
+          "summary": "Tokyo cityscape lyric backdrop with subtle rain particles and neon cutout ring"
+        },
+        "ja": {
+          "name": "東京・夜雨アトモスフィア",
+          "summary": "東京シティスケープ背景、雨粒エフェクト、ネオンカラーのパンチホールリング"
+        }
+      },
+      "manifestPath": "plugins/aura.theme.tokyo-night/plugin.json"
+    },
+    {
+      "id": "aura.lyrics.poetic-zh",
+      "name": "诗意中文 AI 译词风格",
+      "summary": "优化大模型歌词翻译文风，兼顾中文韵律美感与原词意象，搭配风信歌词主题",
+      "category": "LYRICS",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Aura Team",
+      "verified": true,
+      "sizeBytes": 1150,
+      "tags": ["AI 翻译", "诗意", "歌词"],
+      "i18n": {
+        "en": {
+          "name": "Poetic Chinese Lyric Translation",
+          "summary": "Refines AI lyric translation into lyrical, rhythmic Chinese with Wind Letter theme"
+        },
+        "ja": {
+          "name": "詩的中国語 AI 歌詞翻訳スタイル",
+          "summary": "AI歌詞翻訳を韻律豊かな表現に整え、風信子テーマと組み合わせます"
+        }
+      },
+      "manifestPath": "plugins/aura.lyrics.poetic-zh/plugin.json"
+    },
+    {
+      "id": "aura.lyrics.jp-cultural",
+      "name": "日系歌曲自然口语译词",
+      "summary": "面向 J-Pop / Vocaloid 歌词的自然口语与意境翻译风格，搭配深邃星海主题",
+      "category": "LYRICS",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Aura Team",
+      "verified": true,
+      "sizeBytes": 1180,
+      "tags": ["日语", "J-Pop", "AI 翻译"],
+      "i18n": {
+        "en": {
+          "name": "Natural J-Pop Lyric Translation",
+          "summary": "Natural conversational style prompt for J-Pop & Vocaloid lyrics with Deep Star Sea theme"
+        },
+        "ja": {
+          "name": "J-Pop 自然口語翻訳スタイル",
+          "summary": "J-Popやボカロ歌詞向けの自然な翻訳プロンプトと深海スターテーマ"
+        }
+      },
+      "manifestPath": "plugins/aura.lyrics.jp-cultural/plugin.json"
+    },
+    {
+      "id": "aura.lang.zh-hant",
+      "name": "繁體中文介面擴充包",
+      "summary": "即時覆蓋核心導覽、設定與播放控制文案為繁體中文，啟用即生效",
+      "category": "LANGUAGE",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Aura Team",
+      "verified": true,
+      "sizeBytes": 2480,
+      "tags": ["繁體中文", "語言包", "I18n"],
+      "i18n": {
+        "en": {
+          "name": "Traditional Chinese UI Pack",
+          "summary": "Live Traditional Chinese overlay for navigation, settings, and playback controls"
+        },
+        "ja": {
+          "name": "繁体字中国語 UI パック",
+          "summary": "ナビゲーション・設定・再生UIをリアルタイムで繁体字中国語に切り替え"
+        }
+      },
+      "manifestPath": "plugins/aura.lang.zh-hant/plugin.json"
+    }
+  ]
+}

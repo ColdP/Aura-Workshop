@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "aura.source.webdav-alist",
+  "name": "WebDAV / Alist 私人音源",
+  "summary": "挂载 Alist 与标准 WebDAV 音频目录，自动筛选 FLAC / MP3 / M4A 并流式播放",
+  "description": "支持标准 WebDAV（PROPFIND）目录索引与基础鉴权，轻松接入 Alist、群晖 NAS、Nextcloud 等私有云盘中的无损音频目录。在音源配置中填入目录 URL 与账号密码即可浏览与播放。",
+  "category": "SOURCE",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minAppVersion": "1.0.0",
+  "author": "Aura Team",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/ColdP/Aura-Workshop",
+  "changelog": "初始发布：支持 WebDAV PROPFIND 音频文件发现与 Basic 鉴权。",
+  "tags": ["WebDAV", "Alist", "NAS", "云盘"],
+  "i18n": {
+    "en": {
+      "name": "WebDAV / Alist Audio Source",
+      "summary": "Mount Alist or WebDAV audio folders and stream FLAC, MP3, and M4A tracks",
+      "description": "Connects standard WebDAV (PROPFIND) directories from Alist, Synology NAS, or Nextcloud with optional Basic auth to browse and stream audio files."
+    },
+    "ja": {
+      "name": "WebDAV / Alist オーディオ音源",
+      "summary": "Alist や WebDAV フォルダをマウントして FLAC / MP3 / M4A をストリーミング再生",
+      "description": "標準 WebDAV (PROPFIND) に対応し、Alist や NAS 上の音楽フォルダを直接閲覧・再生できます。"
+    }
+  },
+  "payload": {
+    "source": {
+      "providerId": "webdav",
+      "protocol": "WEBDAV",
+      "displayName": "WebDAV / Alist",
+      "baseUrl": "",
+      "capabilities": ["browse", "search", "stream"],
+      "auth": {
+        "type": "BASIC",
+        "fields": ["baseUrl", "username", "password"]
+      },
+      "endpoints": {
+        "supportedExtensions": ["flac", "mp3", "m4a", "aac", "ogg", "opus", "wav", "alac"]
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "aura.dsp.harman-studio",
+  "name": "哈曼曲线与监听调校",
+  "summary": "内置哈曼 2018 头戴、2019 入耳与近场监听 3 套参量均衡器预设",
+  "description": "面向头戴式耳机、入耳式耳塞与参考级监听场景打造的三套参量均衡器预设。均已配置合理负前置增益（Preamp），防止动态峰值削波，启用后将自动注入 Aura 音效预设库。",
+  "category": "AUDIO",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minAppVersion": "1.0.0",
+  "author": "Aura Team",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/ColdP/Aura-Workshop",
+  "changelog": "初始发布：包含哈曼头戴 2018、哈曼入耳 2019 与近场参考监听三套预设。",
+  "tags": ["PEQ", "哈曼", "监听"],
+  "i18n": {
+    "en": {
+      "name": "Harman & Studio Tuning",
+      "summary": "3 parametric EQ presets: Harman OE 2018, Harman IE 2019, and Studio Nearfield",
+      "description": "Three calibrated parametric EQ presets for over-ear headphones, IEMs, and studio nearfield monitoring with safe negative preamp headroom."
+    },
+    "ja": {
+      "name": "ハーマン＆スタジオチューニング",
+      "summary": "ハーマン曲線2018/2019とニアフィールドモニターの3つのPEQプリセット",
+      "description": "ヘッドホン・イヤホン・スタジオモニター向けに調整された3つのパラメトリックEQプリセットです。"
+    }
+  },
+  "payload": {
+    "presets": [
+      {
+        "id": "harman_oe_2018",
+        "name": "哈曼头戴 2018",
+        "description": "均衡低频下潜与自然中高频过渡，适合大多数头戴式耳机",
+        "dsp": {
+          "bypass": false,
+          "preampDb": -3.2,
+          "width": 1.04,
+          "crossfeed": 0.06,
+          "saturation": 0.0,
+          "thresholdDb": -12.0,
+          "ratio": 1.0,
+          "attackMs": 20.0,
+          "releaseMs": 160.0,
+          "bands": [
+            { "frequency": 85.0, "gainDb": 3.2, "q": 0.707, "type": "LOW_SHELF" },
+            { "frequency": 230.0, "gainDb": -1.4, "q": 0.9, "type": "PEAK" },
+            { "frequency": 1600.0, "gainDb": 0.8, "q": 1.0, "type": "PEAK" },
+            { "frequency": 3100.0, "gainDb": 2.4, "q": 1.2, "type": "PEAK" },
+            { "frequency": 6200.0, "gainDb": -1.2, "q": 1.8, "type": "PEAK" },
+            { "frequency": 10500.0, "gainDb": 1.0, "q": 0.707, "type": "HIGH_SHELF" }
+          ]
+        }
+      },
+      {
+        "id": "harman_ie_2019",
+        "name": "哈曼入耳 2019",
+        "description": "饱满极低频与清晰人声耳廓增益补偿，适合入耳式耳机",
+        "dsp": {
+          "bypass": false,
+          "preampDb": -3.8,
+          "width": 1.06,
+          "crossfeed": 0.04,
+          "saturation": 0.0,
+          "thresholdDb": -12.0,
+          "ratio": 1.0,
+          "attackMs": 20.0,
+          "releaseMs": 160.0,
+          "bands": [
+            { "frequency": 65.0, "gainDb": 3.8, "q": 0.707, "type": "LOW_SHELF" },
+            { "frequency": 260.0, "gainDb": -1.8, "q": 0.95, "type": "PEAK" },
+            { "frequency": 2800.0, "gainDb": 2.6, "q": 1.1, "type": "PEAK" },
+            { "frequency": 5500.0, "gainDb": -1.6, "q": 1.6, "type": "PEAK" },
+            { "frequency": 11000.0, "gainDb": 1.4, "q": 0.707, "type": "HIGH_SHELF" }
+          ]
+        }
+      },
+      {
+        "id": "studio_nearfield",
+        "name": "近场参考监听",
+        "description": "温和互馈与克制频响修饰，模拟近场监听音箱结像",
+        "dsp": {
+          "bypass": false,
+          "preampDb": -1.5,
+          "width": 0.96,
+          "crossfeed": 0.16,
+          "saturation": 0.02,
+          "thresholdDb": -14.0,
+          "ratio": 1.1,
+          "attackMs": 25.0,
+          "releaseMs": 180.0,
+          "bands": [
+            { "frequency": 110.0, "gainDb": -0.8, "q": 0.707, "type": "LOW_SHELF" },
+            { "frequency": 340.0, "gainDb": -1.2, "q": 1.0, "type": "PEAK" },
+            { "frequency": 2400.0, "gainDb": 1.0, "q": 1.0, "type": "PEAK" },
+            { "frequency": 8500.0, "gainDb": 0.6, "q": 0.707, "type": "HIGH_SHELF" }
+          ]
+        }
+      }
+    ]
+  }
+}

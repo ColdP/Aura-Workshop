@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "aura.lyrics.jp-cultural",
+  "name": "日系歌曲自然口语译词",
+  "summary": "面向 J-Pop / Vocaloid 歌词的自然口语与意境翻译风格，搭配深邃星海主题",
+  "description": "针对日语流行、动画主题曲与 Vocaloid 歌词中的省略主语、语气词与双关语优化 AI 翻译风格，保留原作情绪张力，并搭配「深邃星海」歌词主题。",
+  "category": "LYRICS",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minAppVersion": "1.0.0",
+  "author": "Aura Team",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/ColdP/Aura-Workshop",
+  "changelog": "初始发布：J-Pop / Vocaloid 歌词翻译风格预设。",
+  "tags": ["日语", "J-Pop", "AI 翻译"],
+  "i18n": {
+    "en": {
+      "name": "Natural J-Pop Lyric Translation",
+      "summary": "Natural conversational style prompt for J-Pop & Vocaloid lyrics with Deep Star Sea theme",
+      "description": "Optimizes AI lyric translation for J-Pop, anime, and Vocaloid lyrics by preserving nuance, implied subjects, and emotional cadence, paired with Deep Star Sea theme."
+    },
+    "ja": {
+      "name": "J-Pop 自然口語翻訳スタイル",
+      "summary": "J-Popやボカロ歌詞向けの自然な翻訳プロンプトと深海スターテーマ",
+      "description": "J-Popやボーカロイド楽曲特有の語感や余韻を大切にしたAI翻訳スタイルを適用します。"
+    }
+  },
+  "payload": {
+    "translationStylePrompt": "这是一首日系流行或二次元歌曲。请准确还原日语歌词中省略的主语与细腻语气，采用自然流畅的现代中文口语与抒情表达；遇到常见意象或双关时优先保证情感连贯，不要添加括号注释。",
+    "lyricTheme": "DEEP_STAR_SEA"
+  }
+}

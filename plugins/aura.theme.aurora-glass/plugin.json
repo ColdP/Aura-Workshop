@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "aura.theme.aurora-glass",
+  "name": "极光流体毛玻璃主题",
+  "summary": "极光流动背景、高光进度条与封面取色发光挖孔光环一键搭配",
+  "description": "将正在播放界面切换为极光柔雾背景与 Hyper 发光进度条，搭配流光暗影歌词氛围，并同步为挖孔光环开启封面取色与柔光效果。停用时自动还原您之前的视觉配置。",
+  "category": "THEME",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minAppVersion": "1.0.0",
+  "author": "Aura Team",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/ColdP/Aura-Workshop",
+  "changelog": "初始发布：适配 Aura 极光背景与封面联动挖孔光环。",
+  "tags": ["极光", "光环", "主题"],
+  "i18n": {
+    "en": {
+      "name": "Aurora Fluid Glass Theme",
+      "summary": "Aurora blur playback backdrop paired with Hyper glow progress and cover-tinted ring",
+      "description": "Coordinates Aurora Blur Now Playing theme, Hyper glow progress bar, Streaming Shadows lyrics, and cover-matched glowing Cutout Ring. Automatically restores previous settings when disabled."
+    },
+    "ja": {
+      "name": "オーロラ流体ガラステーマ",
+      "summary": "オーロラブラー背景、ハイパー発光プログレス、カバー連動リングの組み合わせ",
+      "description": "再生画面をオーロラブラー背景とハイパー発光バーに設定し、パンチホールリングもカバー色連動に統一します。"
+    }
+  },
+  "payload": {
+    "nowPlaying": {
+      "playerTheme": "AURORA_BLUR",
+      "playerColorTheme": "FOLLOW_APP",
+      "glowProgressStyle": "HYPER",
+      "lyricTheme": "STREAMING_SHADOWS",
+      "weatherEnabled": false
+    },
+    "cutoutRing": {
+      "colorMode": "FOLLOW_COVER",
+      "strokeWidthDp": 3.0,
+      "opacityPercent": 100,
+      "glowEnabled": true
+    }
+  }
+}

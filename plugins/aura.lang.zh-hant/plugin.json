@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "aura.lang.zh-hant",
+  "name": "繁體中文介面擴充包",
+  "summary": "即時覆蓋核心導覽、設定與播放控制文案為繁體中文，啟用即生效",
+  "description": "示範 Aura 工坊動態語言包（I18n Overlay）能力：啟用後不需重啟應用程式，即可將常用導覽、設定分類、音效、歌詞與工坊介面即時轉換為繁體中文；停用後立即恢復原語言。",
+  "category": "LANGUAGE",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minAppVersion": "1.0.0",
+  "author": "Aura Team",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/ColdP/Aura-Workshop",
+  "changelog": "初始發布：覆蓋核心設定、導覽與 Aura 工坊繁體中文詞條。",
+  "tags": ["繁體中文", "語言包", "I18n"],
+  "i18n": {
+    "en": {
+      "name": "Traditional Chinese UI Pack",
+      "summary": "Live Traditional Chinese overlay for navigation, settings, and playback controls",
+      "description": "Demonstrates Aura Workshop's live I18n Overlay capability by translating core navigation, settings, effects, and Workshop labels into Traditional Chinese without restarting."
+    },
+    "ja": {
+      "name": "繁体字中国語 UI パック",
+      "summary": "ナビゲーション・設定・再生UIをリアルタイムで繁体字中国語に切り替え",
+      "description": "アプリ再起動なしで主要な設定・ナビゲーション・工房のUI文言を繁体字中国語に切り替える言語パックです。"
+    }
+  },
+  "payload": {
+    "locale": "zh-Hant",
+    "strings": {
+      "settings": "設定",
+      "appearance": "外觀",
+      "cloud": "雲端",
+      "local": "本地",
+      "category_search_title": "搜尋",
+      "home_sidebar": "首頁側邊欄",
+      "artist_and_album": "藝術家與專輯",
+      "now_playing_page": "正在播放介面",
+      "lyrics": "歌詞",
+      "audio_settings": "音訊",
+      "audio_effects": "音效",
+      "desktop_widgets": "桌面小工具",
+      "cutout_ring": "挖孔光環",
+      "rear_screen": "背屏",
+      "other": "其他",
+      "software_update": "軟體更新",
+      "about": "關於",
+      "donate": "捐贈",
+      "refresh": "重新整理",
+      "aura_workshop": "Aura 工坊",
+      "workshop_tab_local": "本地",
+      "workshop_tab_cloud": "雲端倉庫",
+      "workshop_search_local": "搜尋已安裝外掛、音效或主題",
+      "workshop_search_cloud": "搜尋雲端外掛、音效或主題",
+      "workshop_filter_all": "全部",
+      "workshop_filter_enabled": "已啟用",
+      "workshop_filter_installed": "已安裝",
+      "workshop_cat_audio": "音效調校",
+      "workshop_cat_theme": "介面主題",
+      "workshop_cat_lyrics": "歌詞視覺",
+      "workshop_cat_language": "語言與工具",
+      "workshop_install": "安裝",
+      "workshop_installed": "已安裝",
+      "workshop_update": "更新",
+      "workshop_updatable": "可更新",
+      "workshop_uninstall": "解除安裝外掛",
+      "workshop_switch_repo": "切換來源",
+      "workshop_import_local": "匯入本地外掛包",
+      "workshop_manage_repos": "倉庫來源管理"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "id": "aura.dsp.acg-vocal-suite",
+  "name": "ACG 人声与氛围调音套件",
+  "summary": "针对日系女声、City Pop 与交响原声优化的 3 套 DSP 声场预设",
+  "description": "精选三套兼顾听感与解析力的音乐风格 DSP 调校：清澈女声着重齿音控制与空气感；City Pop 律动强化贝斯弹性与模拟温暖度；交响大厅拓展横向声场层次。",
+  "category": "AUDIO",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minAppVersion": "1.0.0",
+  "author": "Aura Team",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/ColdP/Aura-Workshop",
+  "changelog": "初始发布：新增清澈女声、City Pop 律动、交响大厅三套预设。",
+  "tags": ["人声", "ACG", "声场"],
+  "i18n": {
+    "en": {
+      "name": "ACG Vocal & Stage Suite",
+      "summary": "3 DSP stage presets crafted for clear vocals, City Pop, and orchestral OST",
+      "description": "Includes Clear Female Vocal (de-essed and airy), City Pop Groove (punchy bass and warm analog touch), and Orchestra Hall (expansive soundstage)."
+    },
+    "ja": {
+      "name": "ACG ボーカル＆音場スイート",
+      "summary": "透明感のあるボーカル、シティポップ、オーケストラ向けの3つのDSPプリセット",
+      "description": "女性ボーカルの透明感、シティポップのグルーヴ、オーケストラの広大な音場をそれぞれ最適化したプリセット集です。"
+    }
+  },
+  "payload": {
+    "presets": [
+      {
+        "id": "clear_female_vocal",
+        "name": "清澈女声",
+        "description": "提升人声通透度并柔和 6kHz 齿音，增加高频空气感",
+        "dsp": {
+          "bypass": false,
+          "preampDb": -2.8,
+          "width": 1.12,
+          "crossfeed": 0.05,
+          "saturation": 0.04,
+          "thresholdDb": -16.0,
+          "ratio": 1.25,
+          "attackMs": 18.0,
+          "releaseMs": 140.0,
+          "bands": [
+            { "frequency": 100.0, "gainDb": -1.0, "q": 0.707, "type": "LOW_SHELF" },
+            { "frequency": 320.0, "gainDb": -2.0, "q": 1.1, "type": "PEAK" },
+            { "frequency": 2200.0, "gainDb": 2.6, "q": 0.95, "type": "PEAK" },
+            { "frequency": 6400.0, "gainDb": -2.4, "q": 2.0, "type": "PEAK" },
+            { "frequency": 11500.0, "gainDb": 2.2, "q": 0.707, "type": "HIGH_SHELF" }
+          ]
+        }
+      },
+      {
+        "id": "city_pop_groove",
+        "name": "City Pop 律动",
+        "description": "饱满贝斯律动与轻微磁带暖润感，还原 80s 复古都市听感",
+        "dsp": {
+          "bypass": false,
+          "preampDb": -3.2,
+          "width": 1.16,
+          "crossfeed": 0.08,
+          "saturation": 0.14,
+          "thresholdDb": -17.0,
+          "ratio": 1.45,
+          "attackMs": 24.0,
+          "releaseMs": 150.0,
+          "bands": [
+            { "frequency": 75.0, "gainDb": 3.4, "q": 0.707, "type": "LOW_SHELF" },
+            { "frequency": 180.0, "gainDb": 1.4, "q": 0.9, "type": "PEAK" },
+            { "frequency": 500.0, "gainDb": -1.6, "q": 1.0, "type": "PEAK" },
+            { "frequency": 3200.0, "gainDb": 1.8, "q": 1.0, "type": "PEAK" },
+            { "frequency": 9500.0, "gainDb": 1.6, "q": 0.707, "type": "HIGH_SHELF" }
+          ]
+        }
+      },
+      {
+        "id": "orchestra_hall",
+        "name": "交响大厅声场",
+        "description": "自然开阔的声场纵深与弦乐光泽，适合影视与游戏原声",
+        "dsp": {
+          "bypass": false,
+          "preampDb": -2.2,
+          "width": 1.32,
+          "crossfeed": 0.04,
+          "saturation": 0.02,
+          "thresholdDb": -12.0,
+          "ratio": 1.0,
+          "attackMs": 30.0,
+          "releaseMs": 220.0,
+          "bands": [
+            { "frequency": 70.0, "gainDb": 2.0, "q": 0.707, "type": "LOW_SHELF" },
+            { "frequency": 420.0, "gainDb": -1.2, "q": 0.9, "type": "PEAK" },
+            { "frequency": 1800.0, "gainDb": 1.4, "q": 0.9, "type": "PEAK" },
+            { "frequency": 8500.0, "gainDb": 1.8, "q": 0.707, "type": "HIGH_SHELF" }
+          ]
+        }
+      }
+    ]
+  }
+}
