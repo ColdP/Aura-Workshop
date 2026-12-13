@@ -12,14 +12,19 @@
     {
       "id": "aura.source.qishui-music",
       "name": "汽水音乐",
-      "summary": "原生级汽水音乐接入：支持官方网页登录、替换首页与云端页面、每日推荐热歌与全局搜索",
+      "summary": "对齐网易云首页体验：支持首页横幅、首页排序、日推、单曲推荐、歌单推荐、排行榜与抖音账号直连登录",
       "category": "SOURCE",
-      "version": "1.3.0",
-      "versionCode": 5,
+      "version": "1.3.1",
+      "versionCode": 6,
       "author": "Aura Team",
       "verified": true,
       "sizeBytes": 2480,
-      "tags": ["汽水音乐", "首页替换", "官方直连", "每日推荐"],
+      "tags": [
+        "汽水音乐",
+        "首页替换",
+        "官方直连",
+        "每日推荐"
+      ],
       "i18n": {
         "en": {
           "name": "Soda Music",

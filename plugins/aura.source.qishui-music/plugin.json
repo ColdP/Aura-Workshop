@@ -2,17 +2,22 @@
   "schemaVersion": 1,
   "id": "aura.source.qishui-music",
   "name": "汽水音乐",
-  "summary": "原生级汽水音乐接入：支持官方网页登录、替换首页与云端页面、每日推荐热歌与全局搜索",
+  "summary": "对齐网易云首页体验：支持首页横幅、首页排序、日推、单曲推荐、歌单推荐、排行榜与抖音账号直连登录",
   "description": "免自建服务器、原生级体验的汽水音乐官方直连插件：支持官方网页登录（手机号验证码、抖音授权与扫码自动同步 Cookie），可在「设置 → 云端 → 通用」中直接设为「首页内容」或「云端内容显示」，提供每日推荐、热歌精选、曲库检索与一键播放；同时保留高级自建 API 覆盖。",
   "category": "SOURCE",
-  "version": "1.3.0",
-  "versionCode": 5,
+  "version": "1.3.1",
+  "versionCode": 6,
   "minAppVersion": "1.0.0",
   "author": "Aura Team",
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
-  "changelog": "v1.3.0：新增替换首页与云端页面能力（支持每日推荐与热歌精选流、一键播放全部与官方登录账号卡片）。",
-  "tags": ["汽水音乐", "首页替换", "官方直连", "每日推荐"],
+  "changelog": "v1.3.1：全面对齐网易云音乐首页（首页横幅、首页排序、日推、单曲推荐、歌单推荐、排行榜），并将官方登录修正为抖音账号主站（www.douyin.com）。",
+  "tags": [
+    "汽水音乐",
+    "首页替换",
+    "官方直连",
+    "每日推荐"
+  ],
   "i18n": {
     "en": {
       "name": "Soda Music",
@@ -32,11 +37,24 @@
       "builtinApi": true,
       "displayName": "汽水音乐",
       "baseUrl": "",
-      "capabilities": ["login", "home", "cloud_hub", "charts", "search", "stream", "artwork", "share_link"],
+      "capabilities": [
+        "login",
+        "home",
+        "cloud_hub",
+        "charts",
+        "search",
+        "stream",
+        "artwork",
+        "share_link"
+      ],
       "auth": {
         "type": "QISHUI_DIRECT",
         "headerName": "Authorization",
-        "fields": ["cookie", "baseUrl", "token"]
+        "fields": [
+          "cookie",
+          "baseUrl",
+          "token"
+        ]
       },
       "endpoints": {
         "searchPath": "/api/v1/search?platform=qishui&type=song&keyword={query}",
