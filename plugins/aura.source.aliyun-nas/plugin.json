@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "aura.source.aliyun-nas",
+  "name": "阿里云盘与 NAS 曲库",
+  "summary": "直连阿里云盘 OpenAPI 与群晖 / 威联通 / 飞牛 / OpenList / AList NAS，一键挂载到本地音乐库",
+  "description": "官方云盘与 NAS 音乐库插件：同时支持阿里云盘开放平台（OpenAPI Token 直连、自动递归扫描与实时签发播放直链）以及各类 NAS / OpenList / AList 的 WebDAV 音频目录挂载。同步后所有音频将直接作为「本地音乐」融入歌曲、专辑、歌手、文件夹与本地搜索，支持无损流式播放、Range 进度拖动、歌词匹配与全局 DSP 音效。",
+  "category": "SOURCE",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minAppVersion": "1.0.0",
+  "author": "Aura Team",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/ColdP/Aura-Workshop",
+  "changelog": "初始发布：支持阿里云盘 OpenAPI 与 NAS WebDAV 递归扫描、本地音乐库无缝挂载及鉴权流式播放。",
+  "tags": [
+    "阿里云盘",
+    "NAS",
+    "WebDAV",
+    "本地挂载",
+    "无损曲库"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Aliyun Drive & NAS Library",
+      "summary": "Mount Aliyun Drive OpenAPI and Synology / QNAP / fnOS / OpenList / AList NAS as Local Music",
+      "description": "Official cloud drive and NAS library plugin supporting both Aliyun Drive OpenAPI (recursive scan + on-demand signed playback URLs) and NAS / OpenList / AList WebDAV servers. Synced tracks are mounted directly into Aura's Local Music library with full folder, album, artist, search, lyrics, and DSP support."
+    },
+    "ja": {
+      "name": "Aliyun Drive & NAS ライブラリ",
+      "summary": "Aliyun Drive OpenAPI や各種 NAS / OpenList / AList の楽曲をローカル音楽ライブラリに直接マウント",
+      "description": "Aliyun Drive OpenAPI（再帰スキャンとリアルタイム署名URL再生）および Synology / QNAP / fnOS / OpenList / AList などの WebDAV NAS に同時対応。同期した楽曲はローカル音楽として曲・アルバム・アーティスト・フォルダ・検索に統合されます。"
+    }
+  },
+  "payload": {
+    "source": {
+      "providerId": "aura.source.aliyun-nas",
+      "protocol": "ALIYUN_NAS",
+      "mountAsLocal": true,
+      "displayName": "阿里云盘与 NAS",
+      "baseUrl": "",
+      "capabilities": [
+        "local_library",
+        "search",
+        "stream",
+        "webdav",
+        "aliyun_openapi"
+      ],
+      "auth": {
+        "type": "MULTI",
+        "headerName": "Authorization",
+        "fields": [
+          "baseUrl",
+          "username",
+          "password",
+          "token",
+          "rootPath"
+        ]
+      },
+      "endpoints": {
+        "supportedExtensions": [
+          "flac",
+          "mp3",
+          "m4a",
+          "aac",
+          "ogg",
+          "opus",
+          "wav",
+          "alac",
+          "ape",
+          "dsf",
+          "dff",
+          "wma"
+        ]
+      }
+    }
+  }
+}

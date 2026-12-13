@@ -5,13 +5,13 @@
   "summary": "在「設定 → 外觀 → 語言」新增完整繁體中文選項，不自動覆蓋目前語言",
   "description": "完整覆蓋 Aura Player 全站介面、設定、播放器、歌詞、音效、雲端與 Aura 工坊詞條的繁體中文語言包。啟用後僅在「設定 → 外觀 → 語言」下拉選單新增可選項，不會自動覆蓋目前語言。",
   "category": "LANGUAGE",
-  "version": "1.1.1",
-  "versionCode": 3,
+  "version": "1.1.2",
+  "versionCode": 4,
   "minAppVersion": "1.0.0",
   "author": "Aura Team",
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
-  "changelog": "適配非侵入式選項註冊機制，並補齊工坊譯詞預設相關繁體中文詞條。",
+  "changelog": "補齊阿里雲盤與 NAS 本地音樂庫掛載相關繁體中文詞條。",
   "tags": [
     "繁體中文",
     "語言包",
@@ -2597,7 +2597,21 @@
       "rear_screen_no_song": "當前暫無正在播放的歌曲",
       "rear_screen_no_song_hint": "請在主螢幕選擇歌曲開始播放",
       "workshop_lyrics_style_preset": "工坊譯詞風格預設",
-      "workshop_preset_none": "不使用工坊預設"
+      "workshop_preset_none": "不使用工坊預設",
+      "workshop_nas_url_hint": "NAS / OpenList / WebDAV 位址（可選）",
+      "workshop_aliyun_token_hint": "阿里雲盤 OpenAPI Token（可選）",
+      "workshop_root_path_hint": "根目錄路徑 / 資料夾 ID（可選，預設根目錄）",
+      "workshop_local_mount_section": "本地音樂庫掛載",
+      "workshop_local_mount_title": "作為本地音樂使用",
+      "workshop_local_mount_count": "已同步 %d 首到本地音樂庫（支援歌曲/專輯/歌手/資料夾瀏覽與搜尋）",
+      "workshop_local_mount_empty": "儲存設定後點擊同步，音訊將直接掛載至「本地」音樂庫",
+      "workshop_local_syncing": "正在掃描雲盤 / NAS 音訊目錄…",
+      "workshop_local_sync_done": "同步完成：已掛載 %d 首到本地音樂庫",
+      "workshop_local_sync_failed": "同步失敗：%s",
+      "workshop_local_syncing_btn": "正在同步…",
+      "workshop_local_sync_btn": "同步到本地音樂庫",
+      "workshop_local_cleared": "已清空本地掛載快取",
+      "workshop_local_clear_btn": "清空本地掛載快取"
     }
   }
 }

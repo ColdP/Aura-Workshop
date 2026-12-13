@@ -107,7 +107,8 @@
 - **独立云端设置 Tab**：自动在「设置 → 云端」顶部 `SoftGlassHeaderTabs` 中生成独立分页。
 - **全局搜索直达**：自动在全局搜索顶部出现「工坊音源」分段 Tab，支持实时搜歌与一键播放。
 
-客户端内置 `QISHUI_BUILTIN`、`SUBSONIC`、`WEBDAV` 与通用 `HTTP_JSON` 四种声明式协议执行器：
+客户端内置 `QISHUI_BUILTIN`、`ALIYUN_NAS`、`SUBSONIC`、`WEBDAV` 与通用 `HTTP_JSON` 五种声明式协议执行器：
+- 当 `source.mountAsLocal` 为 `true`（或 `capabilities` 包含 `"local_library"`）时，插件可在详情页一键将云盘 / NAS 音频递归同步并**作为本地音乐挂载**至 Aura「本地」音乐库（支持歌曲、专辑、歌手、文件夹浏览、本地搜索与本地歌单），播放时通过 `aura://workshop/<pluginId>` 自动注入 WebDAV Basic/Bearer 鉴权头或实时换取阿里云盘最新签名直链。
 
 ```json
 "payload": {

@@ -38,6 +38,35 @@
       "manifestPath": "plugins/aura.source.qishui-music/plugin.json"
     },
     {
+      "id": "aura.source.aliyun-nas",
+      "name": "阿里云盘与 NAS 曲库",
+      "summary": "直连阿里云盘 OpenAPI 与群晖 / 威联通 / 飞牛 / OpenList / AList NAS，一键挂载到本地音乐库",
+      "category": "SOURCE",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Aura Team",
+      "verified": true,
+      "sizeBytes": 3030,
+      "tags": [
+        "阿里云盘",
+        "NAS",
+        "WebDAV",
+        "本地挂载",
+        "无损曲库"
+      ],
+      "i18n": {
+        "en": {
+          "name": "Aliyun Drive & NAS Library",
+          "summary": "Mount Aliyun Drive OpenAPI and Synology / QNAP / fnOS / OpenList / AList NAS as Local Music"
+        },
+        "ja": {
+          "name": "Aliyun Drive & NAS ライブラリ",
+          "summary": "Aliyun Drive OpenAPI や各種 NAS / OpenList / AList の楽曲をローカル音楽ライブラリに直接マウント"
+        }
+      },
+      "manifestPath": "plugins/aura.source.aliyun-nas/plugin.json"
+    },
+    {
       "id": "aura.source.subsonic-navidrome",
       "name": "Subsonic / Navidrome 私人曲库",
       "summary": "连接 Navidrome、Airsonic、Gonic 等 OpenSubsonic 服务，支持曲库检索与无损流式播放",
@@ -285,11 +314,11 @@
       "name": "繁體中文",
       "summary": "在「設定 → 外觀 → 語言」新增完整繁體中文選項，不自動覆蓋目前語言",
       "category": "LANGUAGE",
-      "version": "1.1.1",
-      "versionCode": 3,
+      "version": "1.1.2",
+      "versionCode": 4,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 160227,
+      "sizeBytes": 161308,
       "tags": [
         "繁體中文",
         "語言包",
