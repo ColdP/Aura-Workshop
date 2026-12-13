@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "id": "aura.source.qishui-music",
   "name": "汽水音乐",
-  "summary": "对齐网易云首页体验：支持首页横幅、首页排序、日推、单曲推荐、歌单推荐、排行榜与抖音账号直连登录",
-  "description": "免自建服务器、原生级体验的汽水音乐官方直连插件：支持官方网页登录（手机号验证码、抖音授权与扫码自动同步 Cookie），可在「设置 → 云端 → 通用」中直接设为「首页内容」或「云端内容显示」，提供每日推荐、热歌精选、曲库检索与一键播放；同时保留高级自建 API 覆盖。",
+  "summary": "内置方式支持抖音账号登录和曲库检索，自建 API 支持 Bearer 令牌鉴权",
+  "description": "支持内置汽水曲库检索、分享链接、推荐内容和抖音账号登录。配置自建 API 后，搜索、首页推荐、榜单和同源播放可使用 Bearer 令牌。恢复内置模式后可继续使用已保存的登录状态。",
   "category": "SOURCE",
-  "version": "1.3.1",
-  "versionCode": 6,
+  "version": "1.3.2",
+  "versionCode": 7,
   "minAppVersion": "1.0.0",
   "author": "Aura Team",
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
-  "changelog": "v1.3.1：全面对齐网易云音乐首页（首页横幅、首页排序、日推、单曲推荐、歌单推荐、排行榜），并将官方登录修正为抖音账号主站（www.douyin.com）。",
+  "changelog": "自建 API 复用 Bearer 令牌，首页与搜索使用同一来源，恢复内置模式时保留汽水登录状态。",
   "tags": [
     "汽水音乐",
     "首页替换",
@@ -21,13 +21,13 @@
   "i18n": {
     "en": {
       "name": "Soda Music",
-      "summary": "Native-grade Soda Music source with official web login, Home & Cloud page replacement, daily picks, and global search",
-      "description": "First-class Soda Music source plugin with official web login, Home & Cloud page replacement, daily recommendations, trending hits, and optional self-hosted API override."
+      "summary": "Soda Music browsing and sign-in, with Bearer authentication for a self-hosted API",
+      "description": "Browse recommendations, search the built-in catalog, open shared track links, and sign in with Douyin. A self-hosted API can use a Bearer token for search, recommendations, charts, and same-origin streaming. Switching back preserves the saved Soda Music session."
     },
     "ja": {
       "name": "汽水音楽",
-      "summary": "公式ウェブログイン・ホーム/クラウド画面置換・おすすめ楽曲・グローバル検索に対応",
-      "description": "公式ウェブログインでそのまま使える汽水音楽音源プラグインです。ホーム画面やクラウド画面の置換、おすすめ楽曲や人気曲の再生に対応します。"
+      "summary": "汽水音楽の検索・ログインと、自前 API の Bearer 認証に対応",
+      "description": "内蔵音源の検索、おすすめ、共有リンク、抖音アカウントでのログインに対応します。自前 API では検索・おすすめ・ランキング・同一オリジンでの再生に Bearer トークンを使用できます。内蔵モードへ戻してもログイン状態は保持されます。"
     }
   },
   "payload": {
@@ -48,7 +48,7 @@
         "share_link"
       ],
       "auth": {
-        "type": "QISHUI_DIRECT",
+        "type": "BEARER",
         "headerName": "Authorization",
         "fields": [
           "cookie",

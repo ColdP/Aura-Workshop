@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "id": "aura.source.http-json-bridge",
   "name": "通用第三方音源适配器",
-  "summary": "通过声明式 JSON 端点映射对接自定义音乐 API、歌单聚合服务或自建解析接口",
-  "description": "面向高级用户与第三方音源开发者的通用 HTTP JSON 音源适配器。支持自定义搜索接口路径、JSON 字段映射（resultPath / fieldMap）、播放直链模板与 Bearer Token 请求头鉴权。",
+  "summary": "用声明式 JSON 对接自建音乐服务，支持分页搜索和同源播放鉴权",
+  "description": "通过 JSON 字段映射接入自建音乐服务。兼容旧版搜索端点，并可通过 offset 和 limit 分页。支持可选的推荐和榜单端点、相对媒体地址及 Bearer 令牌鉴权。",
   "category": "SOURCE",
-  "version": "1.0.1",
-  "versionCode": 2,
+  "version": "1.1.0",
+  "versionCode": 3,
   "minAppVersion": "1.0.0",
   "author": "Aura Team",
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
-  "changelog": "初始发布：支持声明式 HTTP JSON 搜索与流地址解析。",
+  "changelog": "加入可选分页搜索路径，支持旧搜索端点回退、相对媒体地址和同源播放鉴权。",
   "tags": [
     "HTTP API",
     "自定义音源",
@@ -20,13 +20,13 @@
   "i18n": {
     "en": {
       "name": "Universal HTTP JSON Source Bridge",
-      "summary": "Connect custom music APIs or self-hosted resolvers via declarative JSON mapping",
-      "description": "Flexible declarative HTTP/JSON adapter supporting configurable search endpoints, JSON field mappings, stream URL templates, and Bearer token authentication."
+      "summary": "Connect self-hosted music APIs with paged search and authenticated same-origin streaming",
+      "description": "Map a self-hosted music API through declarative JSON. Supports offset pagination with a legacy search fallback, optional recommendation and chart endpoints, relative media URLs, and Bearer authentication."
     },
     "ja": {
       "name": "汎用 HTTP JSON 音源アダプター",
-      "summary": "宣言的 JSON マッピングでカスタム音楽 API や自前リゾルバーを接続",
-      "description": "検索エンドポイント、JSON フィールドマッピング、ストリーム URL テンプレートを自由に構成できる汎用音源プラグインです。"
+      "summary": "ページ分割検索と同一オリジン再生の認証に対応する自前音源アダプター",
+      "description": "JSON マッピングで自前の音楽 API に接続します。従来の検索へのフォールバック、オフセットによるページ分割、任意のおすすめ・ランキング、相対メディア URL、Bearer 認証に対応します。"
     }
   },
   "payload": {
@@ -49,6 +49,7 @@
       },
       "endpoints": {
         "searchPath": "/api/search?q={query}",
+        "pagedSearchPath": "/api/search?q={query}&offset={offset}&limit={limit}",
         "streamUrlTemplate": "{baseUrl}/api/stream/{id}",
         "resultPath": "data.items",
         "fieldMap": {
