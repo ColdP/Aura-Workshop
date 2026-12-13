@@ -12,22 +12,22 @@
     {
       "id": "aura.source.qishui-music",
       "name": "汽水音乐音源 (Soda Music)",
-      "summary": "内置免配置即开即用接口，支持歌名搜索与汽水分享链接解析，并保留自建 API 覆盖",
+      "summary": "无需配置服务器，支持抖音/汽水扫码登录与 Cookie 直连官方接口，同时保留自建 API 高级覆盖",
       "category": "SOURCE",
-      "version": "1.1.0",
-      "versionCode": 2,
+      "version": "1.2.0",
+      "versionCode": 3,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 2120,
-      "tags": ["汽水音乐", "Soda Music", "即开即用", "自建API"],
+      "sizeBytes": 2260,
+      "tags": ["汽水音乐", "Soda Music", "扫码登录", "官方直连"],
       "i18n": {
         "en": {
           "name": "Soda Music Source (Qishui)",
-          "summary": "Zero-config built-in API for instant search & share-link parsing, with optional self-hosted API override"
+          "summary": "Direct QR code & Cookie login with no server setup required, plus optional self-hosted API override"
         },
         "ja": {
           "name": "汽水音楽音源 (Soda Music)",
-          "summary": "設定不要の内蔵APIで即利用可能、自前APIサーバーへの切替にも対応"
+          "summary": "サーバー設定不要、QRコード・Cookieログインで直接利用できる汽水音楽音源"
         }
       },
       "manifestPath": "plugins/aura.source.qishui-music/plugin.json"

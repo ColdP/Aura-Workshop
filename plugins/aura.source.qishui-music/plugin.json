@@ -2,27 +2,27 @@
   "schemaVersion": 1,
   "id": "aura.source.qishui-music",
   "name": "汽水音乐音源 (Soda Music)",
-  "summary": "内置免配置即开即用接口，支持歌名搜索与汽水分享链接解析，并保留自建 API 覆盖",
-  "description": "开箱即用的汽水音乐（Soda Music）第三方音源插件：默认无需填写服务器地址即可直接检索歌曲试听并解析汽水音乐分享链接（H5 SEO 接口）；同时也完整保留自建 API 服务器配置（兼容 go-music-api / qishui-api），填写自建地址与 Token 后即可无缝切换至自建完整无损流模式。",
+  "summary": "无需配置服务器，支持抖音/汽水扫码登录与 Cookie 直连官方接口，同时保留自建 API 高级覆盖",
+  "description": "免自建服务器、直接登录即可使用的汽水音乐（Soda Music）官方直连音源插件：支持在 Mochi Sheet 内通过抖音/汽水 App 扫码登录或粘贴 Cookie 直连官方接口检索与解析曲目；无需配置任何服务器地址。如需使用自建 go-music-api / qishui-api 服务，可在高级选项中开启自建 API 覆盖。",
   "category": "SOURCE",
-  "version": "1.1.0",
-  "versionCode": 2,
+  "version": "1.2.0",
+  "versionCode": 3,
   "minAppVersion": "1.0.0",
   "author": "Aura Team",
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
-  "changelog": "v1.1.0：新增内置免配置即开即用模式（支持关键词检索与汽水分享链接/track_id 解析），同时完整保留自建 API 地址与 Token 覆盖配置。",
-  "tags": ["汽水音乐", "Soda Music", "即开即用", "自建API"],
+  "changelog": "v1.2.0：新增汽水音乐官方直连扫码登录与 Cookie 登录，彻底免去服务器地址配置；自建 API 移至高级开关按需启用。",
+  "tags": ["汽水音乐", "Soda Music", "扫码登录", "官方直连"],
   "i18n": {
     "en": {
       "name": "Soda Music Source (Qishui)",
-      "summary": "Zero-config built-in API for instant search & share-link parsing, with optional self-hosted API override",
-      "description": "Ready-to-use Soda Music (Qishui) audio source plugin. Works out of the box with built-in public search & H5 share-link resolution, while preserving optional self-hosted go-music-api / qishui-api server configuration."
+      "summary": "Direct QR code & Cookie login with no server setup required, plus optional self-hosted API override",
+      "description": "Direct-login Soda Music (Qishui) audio source plugin. Sign in via Douyin/Soda QR code or Cookie directly in Aura Player without configuring any server URL, with an optional advanced self-hosted API override."
     },
     "ja": {
       "name": "汽水音楽音源 (Soda Music)",
-      "summary": "設定不要の内蔵APIで即利用可能、自前APIサーバーへの切替にも対応",
-      "description": "設定なしですぐに使える汽水音楽（Soda Music）音源プラグインです。内蔵の公開検索・共有リンク解析に加え、自前の go-music-api / qishui-api サーバー設定も併用できます。"
+      "summary": "サーバー設定不要、QRコード・Cookieログインで直接利用できる汽水音楽音源",
+      "description": "サーバー設定なしでQRコードまたはCookieログインにより直接利用できる汽水音楽音源プラグインです。自前APIサーバーへの切替も詳細設定から利用可能です。"
     }
   },
   "payload": {
@@ -32,11 +32,11 @@
       "builtinApi": true,
       "displayName": "汽水音乐 (Soda Music)",
       "baseUrl": "",
-      "capabilities": ["search", "stream", "artwork", "share_link"],
+      "capabilities": ["login", "search", "stream", "artwork", "share_link"],
       "auth": {
-        "type": "BEARER",
+        "type": "QISHUI_DIRECT",
         "headerName": "Authorization",
-        "fields": ["baseUrl", "token"]
+        "fields": ["cookie", "baseUrl", "token"]
       },
       "endpoints": {
         "searchPath": "/api/v1/search?platform=qishui&type=song&keyword={query}",
