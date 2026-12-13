@@ -96,18 +96,25 @@
 
 ## 4. 各分类 `payload` 详细规范
 
-### 4.0 `SOURCE`（第三方音源导入）
+### 4.0 `SOURCE`（第三方音源导入 — 原生级平台权限）
 
-用于接入第三方音乐服务、自建曲库或自定义解析接口。客户端内置 `SUBSONIC`、`WEBDAV` 与通用 `HTTP_JSON` 三种声明式协议执行器，用户可在工坊详情页中填写个人服务器地址、账号密码或 Bearer Token（仅本地保存，不上传）：
+用于接入第三方音乐服务、自建曲库或自定义解析接口。启用后，音源插件自动获得与原生平台一致的一级入口权限：
+- **替换首页内容**：可在「设置 → 云端 → 通用 → 首页内容」中选择该插件，直接接管 App 首页展示每日推荐、热门榜单、账号卡片与曲库检索。
+- **替换或并列云端页**：可在「设置 → 云端 → 通用 → 云端内容显示」中单独显示该音源，或在「全部显示」中与网易云 / QQ 音乐并列展示。
+- **独立云端设置 Tab**：自动在「设置 → 云端」顶部 `SoftGlassHeaderTabs` 中生成独立分页。
+- **全局搜索直达**：自动在全局搜索顶部出现「工坊音源」分段 Tab，支持实时搜歌与一键播放。
+
+客户端内置 `QISHUI_BUILTIN`、`SUBSONIC`、`WEBDAV` 与通用 `HTTP_JSON` 四种声明式协议执行器：
 
 ```json
 "payload": {
   "source": {
     "providerId": "http-json-bridge",
     "protocol": "HTTP_JSON",
-    "displayName": "HTTP JSON Bridge",
+    "builtinApi": false,
+    "displayName": "自定义音源",
     "baseUrl": "https://music.example.com",
-    "capabilities": ["search", "stream", "artwork"],
+    "capabilities": ["login", "home", "cloud_hub", "charts", "search", "stream", "artwork"],
     "auth": {
       "type": "BEARER",
       "headerName": "Authorization",
@@ -115,6 +122,8 @@
     },
     "endpoints": {
       "searchPath": "/api/search?q={query}",
+      "homePath": "/api/recommend",
+      "chartsPath": "/api/charts",
       "streamUrlTemplate": "{baseUrl}/api/stream/{id}",
       "resultPath": "data.items",
       "fieldMap": {
@@ -131,9 +140,12 @@
 }
 ```
 
-- `protocol`：`SUBSONIC`（OpenSubsonic REST API）| `WEBDAV`（标准 PROPFIND 目录浏览）| `HTTP_JSON`（通用 JSON 搜索与流地址模板映射）。
-- `auth.type`：`NONE` | `BASIC` | `BEARER` | `HEADER` | `SUBSONIC_QUERY`。
+- `protocol`：`QISHUI_BUILTIN`（汽水音乐官方网页登录直连 + 可选自建 API 覆盖）| `SUBSONIC`（OpenSubsonic REST API，自动支持 `/rest/getRandomSongs.view` 首页发现）| `WEBDAV`（标准 PROPFIND 目录浏览）| `HTTP_JSON`（通用 JSON 首页推荐、榜单、搜索与流地址模板映射）。
+- `builtinApi` (`Boolean`, 可选)：声明为 `true` 时支持零配置直连，自建 `baseUrl` 将自动折叠进「高级：自建 API 服务器」按需开启。
+- `auth.type`：`NONE` | `BASIC` | `BEARER` | `HEADER` | `SUBSONIC_QUERY` | `QISHUI_DIRECT`。
+- `endpoints.homePath` / `endpoints.chartsPath`（可选）：用于填充接管后的「首页」与「云端」页面推荐流与榜单区块。
 - `endpoints.searchPath`：支持 `{query}` URL 编码占位符；`resultPath` 使用点号路径（如 `data.items`）定位歌曲数组；`fieldMap` 映射每条结果的字段。
+- **命名规范**：插件名称（`name` 及 `i18n.*.name`）应简短直观，**不要包含中英文括号后缀**（如 `(Soda Music)`、`(HTTP JSON)`），以便在顶部 TabRow 与 Mochi Sheet 标题中清晰展示。
 
 ---
 

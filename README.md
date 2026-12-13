@@ -18,7 +18,7 @@
 
 | 分类 (`category`) | 名称 | 能力说明 |
 | --- | --- | --- |
-| `SOURCE` | 音源导入 | 接入第三方音源（Subsonic / Navidrome、WebDAV / Alist、自定义 HTTP JSON 接口），支持配置鉴权、在线检索与流式播放 |
+| `SOURCE` | 音源导入 | 原生级第三方音源接入（支持替换首页内容、替换/并列云端页、独立云端设置 Tab 与全局搜索直达；内置汽水音乐官方登录直连、Subsonic / Navidrome、WebDAV / Alist 与通用 HTTP JSON 接口） |
 | `AUDIO` | 音效调校 | 打包 1~8 组高精度参量均衡器（PEQ）与空间/动态 DSP 预设，启用后自动注入音效预设库 |
 | `THEME` | 界面主题 | 组合配置正在播放页主题、歌词氛围主题、动态天气粒子与挖孔光环视觉方案 |
 | `LYRICS` | 歌词视觉 | 提供 AI 歌词翻译风格提示词（Prompt）与歌词界面主题搭配 |

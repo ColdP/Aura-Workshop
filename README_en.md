@@ -18,7 +18,7 @@
 
 | Category | Description |
 | --- | --- |
-| `SOURCE` | Integrates third-party audio sources (Subsonic/Navidrome, WebDAV/Alist, custom HTTP JSON APIs) with search and direct streaming |
+| `SOURCE` | First-class third-party audio sources capable of powering Home & Cloud pages, dedicated Cloud Settings tabs, and Global Search (Soda Music direct login, Subsonic/Navidrome, WebDAV/Alist, custom HTTP JSON APIs) |
 | `AUDIO` | Bundles 1–8 validated parametric EQ (PEQ) & DSP audio presets injected into Aura Player's Effects Library |
 | `THEME` | Coordinates Now Playing theme, Lyric atmosphere theme, weather particles, and Cutout Ring styling |
 | `LYRICS` | Customizes AI lyric translation style prompts and paired lyric visual themes |
