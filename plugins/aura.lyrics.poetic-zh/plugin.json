@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "id": "aura.lyrics.poetic-zh",
   "name": "诗意中文 AI 译词风格",
-  "summary": "优化大模型歌词翻译文风，兼顾中文韵律美感与原词意象，搭配风信歌词主题",
-  "description": "为 Aura Player 内置的 AI 歌词翻译注入精选中文诗意润色提示词，让外语歌词翻译更具节奏感与文学意境，并同步启用「风信」歌词界面主题。",
+  "summary": "在歌词主题与大模型译词预设中新增诗意中文风格选项，不自动覆盖现有配置",
+  "description": "启用后仅在「设置 → 正在播放界面 → 歌词主题」与「设置 → 歌词 → 大模型歌词翻译 → 工坊译词风格预设」中新增可选项，不会自动覆盖您当前的提示词与歌词主题。",
   "category": "LYRICS",
-  "version": "1.0.0",
-  "versionCode": 1,
+  "version": "1.1.0",
+  "versionCode": 2,
   "minAppVersion": "1.0.0",
   "author": "Aura Team",
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
-  "changelog": "初始发布：内置诗意中文歌词翻译风格提示词。",
+  "changelog": "适配非侵入式选项注册机制：启用后仅新增可选项，由用户在歌词与译词设置中按需选择。",
   "tags": [
     "AI 翻译",
     "诗意",
@@ -20,13 +20,13 @@
   "i18n": {
     "en": {
       "name": "Poetic Chinese Lyric Translation",
-      "summary": "Refines AI lyric translation into lyrical, rhythmic Chinese with Wind Letter theme",
-      "description": "Injects a curated literary Chinese translation style prompt into Aura's AI lyric translator and pairs it with the Wind Letter lyric theme."
+      "summary": "Adds Poetic Chinese style option to Lyric Theme & AI Translation presets without overwriting",
+      "description": "Enabling this plugin adds a selectable Poetic Chinese preset to Lyric Theme and AI Translation Style settings without overwriting your current prompt or theme."
     },
     "ja": {
       "name": "詩的中国語 AI 歌詞翻訳スタイル",
-      "summary": "AI歌詞翻訳を韻律豊かな表現に整え、風信子テーマと組み合わせます",
-      "description": "AI歌詞翻訳の文体を詩的で自然な中国語表現に調整し、Wind Letter 歌詞テーマを適用します。"
+      "summary": "歌詞テーマとAI翻訳プリセットに詩的中国語スタイルを選択肢として追加",
+      "description": "有効化しても現在の設定は自動上書きせず、歌詞テーマおよびAI翻訳プリセットに選択肢として追加します。"
     }
   },
   "payload": {

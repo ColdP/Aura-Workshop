@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "id": "aura.lang.zh-hant",
   "name": "繁體中文",
-  "summary": "完整覆蓋 Aura Player 全部介面詞條的繁體中文語言包，支援在設定中直接切換",
-  "description": "完整覆蓋 Aura Player 全站所有介面、設定、播放器、歌詞、音效、雲端與 Aura 工坊詞條的繁體中文語言包。安裝後可直接於「設定 → 外觀 → 語言」下拉選單中切換，無需重啟應用程式即可即時生效。",
+  "summary": "在「設定 → 外觀 → 語言」新增完整繁體中文選項，不自動覆蓋目前語言",
+  "description": "完整覆蓋 Aura Player 全站介面、設定、播放器、歌詞、音效、雲端與 Aura 工坊詞條的繁體中文語言包。啟用後僅在「設定 → 外觀 → 語言」下拉選單新增可選項，不會自動覆蓋目前語言。",
   "category": "LANGUAGE",
-  "version": "1.1.0",
-  "versionCode": 2,
+  "version": "1.1.1",
+  "versionCode": 3,
   "minAppVersion": "1.0.0",
   "author": "Aura Team",
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
-  "changelog": "完整覆蓋全部 2564 個介面詞條，並適配「設定 → 外觀 → 語言」下拉選單直接切換。",
+  "changelog": "適配非侵入式選項註冊機制，並補齊工坊譯詞預設相關繁體中文詞條。",
   "tags": [
     "繁體中文",
     "語言包",
@@ -20,12 +20,12 @@
   "i18n": {
     "en": {
       "name": "Traditional Chinese",
-      "summary": "Complete Traditional Chinese language pack covering every Aura Player UI string",
+      "summary": "Adds full Traditional Chinese option to Appearance -> Language without auto-overwriting",
       "description": "Full Traditional Chinese language pack covering all Aura Player screens, settings, player, lyrics, DSP, cloud, and Workshop strings. Selectable directly in Settings -> Appearance -> Language without restarting."
     },
     "ja": {
       "name": "繁體中文",
-      "summary": "Aura Player の全 UI 文言を網羅した繁体字中国語言語パック",
+      "summary": "「外観 → 言語」に完全な繁体字中国語オプションを追加（自動上書きなし）",
       "description": "Aura Player のすべての画面・設定・プレーヤー・歌詞・音效・クラウド・工房の文言を網羅した繁体字中国語パック。インストール後は「設定 → 外観 → 言語」のドロップダウンから直接切り替えできます。"
     }
   },
@@ -2082,11 +2082,11 @@
       "workshop_reinstall": "重新安裝",
       "workshop_install_now": "安裝并啟用",
       "workshop_capabilities": "外掛能力",
-      "workshop_cap_audio_count": "包含 %d 套參量等化器 / DSP 預設：",
-      "workshop_cap_theme_np": "正在播放介面主題與氛圍配置",
+      "workshop_cap_audio_count": "包含 %d 套參量等化器 / DSP 預設，啟用後可在「音效」中選擇",
+      "workshop_cap_theme_np": "啟用後在「正在播放介面 → 介面主題」新增可選項，不自動覆蓋目前主題",
       "workshop_cap_theme_ring": "挖孔光環配色與光暈配置",
-      "workshop_cap_lyrics_prompt": "• 注入自訂 AI 歌詞翻譯風格提示詞",
-      "workshop_cap_lang_count": "• 即時疊加 %d 條介面本地化文案（無需重啟）",
+      "workshop_cap_lyrics_prompt": "啟用後在「歌詞主題 / 大模型譯詞預設」新增可選項，不自動覆蓋目前設定",
+      "workshop_cap_lang_count": "包含 %d 條介面文案，啟用後在「外觀 → 語言」下拉選單新增可選項",
       "workshop_cap_source_proto": "• 協定類型：%s",
       "workshop_cap_source_caps": "• 支援能力：%s",
       "workshop_official": "官方",
@@ -2595,7 +2595,9 @@
       "play_pause": "播放/暫停",
       "rear_screen_exit": "退出背屏播放器",
       "rear_screen_no_song": "當前暫無正在播放的歌曲",
-      "rear_screen_no_song_hint": "請在主螢幕選擇歌曲開始播放"
+      "rear_screen_no_song_hint": "請在主螢幕選擇歌曲開始播放",
+      "workshop_lyrics_style_preset": "工坊譯詞風格預設",
+      "workshop_preset_none": "不使用工坊預設"
     }
   }
 }

@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "id": "aura.theme.tokyo-night",
   "name": "东京夜雨氛围主题",
-  "summary": "东京都市夜景歌词背景、细雨粒子动效与霓虹紫挖孔光环",
-  "description": "营造深夜都市听歌氛围：启用深色播放界面、东京都市夜景歌词背景与细雨粒子效果，并将挖孔光环配色设为霓虹紫光晕。停用时自动恢复原先设置。",
+  "summary": "在「正在播放界面 → 界面主题」新增东京夜雨氛围主题选项，不自动覆盖现有界面",
+  "description": "启用后仅在「设置 → 正在播放界面 → 界面主题」中新增「东京夜雨氛围主题」可选项，不会自动替换您当前的界面设置。手动选择后将呈现深色播放界面、东京都市夜景歌词背景、细雨粒子效果与霓虹紫挖孔光环；切换回内置主题或停用时自动还原。",
   "category": "THEME",
-  "version": "1.0.0",
-  "versionCode": 1,
+  "version": "1.1.0",
+  "versionCode": 2,
   "minAppVersion": "1.0.0",
   "author": "Aura Team",
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
-  "changelog": "初始发布：东京夜雨主题与霓虹挖孔光环预设。",
+  "changelog": "适配非侵入式选项注册机制：启用后仅在界面主题下拉菜单新增可选项，不再自动覆盖现有配置。",
   "tags": [
     "东京夜景",
     "雨雪",
@@ -20,13 +20,13 @@
   "i18n": {
     "en": {
       "name": "Tokyo Night Rain Atmosphere",
-      "summary": "Tokyo cityscape lyric backdrop with subtle rain particles and neon cutout ring",
-      "description": "Sets a late-night urban listening mood with Dark player mode, Tokyo Cityscape lyric backdrop, soft drizzle particles, and a neon purple glowing Cutout Ring."
+      "summary": "Adds Tokyo Night Rain as a selectable option in Now Playing -> Interface Theme",
+      "description": "Enabling this plugin adds Tokyo Night Rain as an option in Settings -> Now Playing -> Interface Theme without overwriting your current setup. Selecting it pairs Dark mode, Tokyo Cityscape lyrics, soft drizzle particles, and a neon purple Cutout Ring."
     },
     "ja": {
       "name": "東京・夜雨アトモスフィア",
-      "summary": "東京シティスケープ背景、雨粒エフェクト、ネオンカラーのパンチホールリング",
-      "description": "ダークモード再生画面、東京シティスケープ歌詞背景、小雨エフェクト、ネオンパープルのパンチホールリングを一括適用します。"
+      "summary": "「再生画面 → インターフェーステーマ」に東京・夜雨テーマの選択肢を追加",
+      "description": "有効化しても現在の設定は自動上書きせず、設定のテーマ一覧に選択肢として追加します。選択すると東京シティスケープ背景と小雨エフェクトを適用します。"
     }
   },
   "payload": {

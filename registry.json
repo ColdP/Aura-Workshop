@@ -18,7 +18,7 @@
       "versionCode": 6,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 2480,
+      "sizeBytes": 3185,
       "tags": [
         "汽水音乐",
         "首页替换",
@@ -46,7 +46,7 @@
       "versionCode": 1,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 1620,
+      "sizeBytes": 2257,
       "tags": [
         "Subsonic",
         "Navidrome",
@@ -73,7 +73,7 @@
       "versionCode": 1,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 1540,
+      "sizeBytes": 2165,
       "tags": [
         "WebDAV",
         "Alist",
@@ -100,7 +100,7 @@
       "versionCode": 2,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 1820,
+      "sizeBytes": 2464,
       "tags": [
         "HTTP API",
         "自定义音源",
@@ -127,7 +127,7 @@
       "versionCode": 1,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 2650,
+      "sizeBytes": 5454,
       "tags": [
         "PEQ",
         "哈曼",
@@ -154,7 +154,7 @@
       "versionCode": 1,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 2720,
+      "sizeBytes": 5304,
       "tags": [
         "人声",
         "ACG",
@@ -175,13 +175,13 @@
     {
       "id": "aura.theme.aurora-glass",
       "name": "极光流体毛玻璃主题",
-      "summary": "极光流动背景、高光进度条与封面取色发光挖孔光环一键搭配",
+      "summary": "在「正在播放界面 → 界面主题」新增极光流体毛玻璃主题选项，不自动覆盖现有界面",
       "category": "THEME",
-      "version": "1.0.0",
-      "versionCode": 1,
+      "version": "1.1.0",
+      "versionCode": 2,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 1280,
+      "sizeBytes": 2325,
       "tags": [
         "极光",
         "光环",
@@ -190,11 +190,11 @@
       "i18n": {
         "en": {
           "name": "Aurora Fluid Glass Theme",
-          "summary": "Aurora blur playback backdrop paired with Hyper glow progress and cover-tinted ring"
+          "summary": "Adds Aurora Fluid Glass as a selectable option in Now Playing -> Interface Theme"
         },
         "ja": {
           "name": "オーロラ流体ガラステーマ",
-          "summary": "オーロラブラー背景、ハイパー発光プログレス、カバー連動リングの組み合わせ"
+          "summary": "「再生画面 → インターフェーステーマ」にオーロラ流体ガラスの選択肢を追加"
         }
       },
       "manifestPath": "plugins/aura.theme.aurora-glass/plugin.json"
@@ -202,13 +202,13 @@
     {
       "id": "aura.theme.tokyo-night",
       "name": "东京夜雨氛围主题",
-      "summary": "东京都市夜景歌词背景、细雨粒子动效与霓虹紫挖孔光环",
+      "summary": "在「正在播放界面 → 界面主题」新增东京夜雨氛围主题选项，不自动覆盖现有界面",
       "category": "THEME",
-      "version": "1.0.0",
-      "versionCode": 1,
+      "version": "1.1.0",
+      "versionCode": 2,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 1340,
+      "sizeBytes": 2415,
       "tags": [
         "东京夜景",
         "雨雪",
@@ -217,11 +217,11 @@
       "i18n": {
         "en": {
           "name": "Tokyo Night Rain Atmosphere",
-          "summary": "Tokyo cityscape lyric backdrop with subtle rain particles and neon cutout ring"
+          "summary": "Adds Tokyo Night Rain as a selectable option in Now Playing -> Interface Theme"
         },
         "ja": {
           "name": "東京・夜雨アトモスフィア",
-          "summary": "東京シティスケープ背景、雨粒エフェクト、ネオンカラーのパンチホールリング"
+          "summary": "「再生画面 → インターフェーステーマ」に東京・夜雨テーマの選択肢を追加"
         }
       },
       "manifestPath": "plugins/aura.theme.tokyo-night/plugin.json"
@@ -229,13 +229,13 @@
     {
       "id": "aura.lyrics.poetic-zh",
       "name": "诗意中文 AI 译词风格",
-      "summary": "优化大模型歌词翻译文风，兼顾中文韵律美感与原词意象，搭配风信歌词主题",
+      "summary": "在歌词主题与大模型译词预设中新增诗意中文风格选项，不自动覆盖现有配置",
       "category": "LYRICS",
-      "version": "1.0.0",
-      "versionCode": 1,
+      "version": "1.1.0",
+      "versionCode": 2,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 1150,
+      "sizeBytes": 1954,
       "tags": [
         "AI 翻译",
         "诗意",
@@ -244,11 +244,11 @@
       "i18n": {
         "en": {
           "name": "Poetic Chinese Lyric Translation",
-          "summary": "Refines AI lyric translation into lyrical, rhythmic Chinese with Wind Letter theme"
+          "summary": "Adds Poetic Chinese style option to Lyric Theme & AI Translation presets without overwriting"
         },
         "ja": {
           "name": "詩的中国語 AI 歌詞翻訳スタイル",
-          "summary": "AI歌詞翻訳を韻律豊かな表現に整え、風信子テーマと組み合わせます"
+          "summary": "歌詞テーマとAI翻訳プリセットに詩的中国語スタイルを選択肢として追加"
         }
       },
       "manifestPath": "plugins/aura.lyrics.poetic-zh/plugin.json"
@@ -256,13 +256,13 @@
     {
       "id": "aura.lyrics.jp-cultural",
       "name": "日系歌曲自然口语译词",
-      "summary": "面向 J-Pop / Vocaloid 歌词的自然口语与意境翻译风格，搭配深邃星海主题",
+      "summary": "在歌词主题与大模型译词预设中新增日系自然口语风格选项，不自动覆盖现有配置",
       "category": "LYRICS",
-      "version": "1.0.0",
-      "versionCode": 1,
+      "version": "1.1.0",
+      "versionCode": 2,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 1180,
+      "sizeBytes": 1999,
       "tags": [
         "日语",
         "J-Pop",
@@ -271,11 +271,11 @@
       "i18n": {
         "en": {
           "name": "Natural J-Pop Lyric Translation",
-          "summary": "Natural conversational style prompt for J-Pop & Vocaloid lyrics with Deep Star Sea theme"
+          "summary": "Adds Natural J-Pop style option to Lyric Theme & AI Translation presets without overwriting"
         },
         "ja": {
           "name": "J-Pop 自然口語翻訳スタイル",
-          "summary": "J-Popやボカロ歌詞向けの自然な翻訳プロンプトと深海スターテーマ"
+          "summary": "歌詞テーマとAI翻訳プリセットにJ-Pop自然口語スタイルを選択肢として追加"
         }
       },
       "manifestPath": "plugins/aura.lyrics.jp-cultural/plugin.json"
@@ -283,13 +283,13 @@
     {
       "id": "aura.lang.zh-hant",
       "name": "繁體中文",
-      "summary": "完整覆蓋 Aura Player 全部介面詞條的繁體中文語言包，支援在設定中直接切換",
+      "summary": "在「設定 → 外觀 → 語言」新增完整繁體中文選項，不自動覆蓋目前語言",
       "category": "LANGUAGE",
-      "version": "1.1.0",
-      "versionCode": 2,
+      "version": "1.1.1",
+      "versionCode": 3,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 159933,
+      "sizeBytes": 160227,
       "tags": [
         "繁體中文",
         "語言包",
@@ -298,11 +298,11 @@
       "i18n": {
         "en": {
           "name": "Traditional Chinese",
-          "summary": "Complete Traditional Chinese language pack covering every Aura Player UI string"
+          "summary": "Adds full Traditional Chinese option to Appearance -> Language without auto-overwriting"
         },
         "ja": {
           "name": "繁體中文",
-          "summary": "Aura Player の全 UI 文言を網羅した繁体字中国語言語パック"
+          "summary": "「外観 → 言語」に完全な繁体字中国語オプションを追加（自動上書きなし）"
         }
       },
       "manifestPath": "plugins/aura.lang.zh-hant/plugin.json"
