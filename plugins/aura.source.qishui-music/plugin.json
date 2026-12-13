@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "aura.source.qishui-music",
+  "name": "汽水音乐音源 (Soda Music)",
+  "summary": "通过开源汽水音乐 API 服务（兼容 go-music-api / qishui-api）接入搜索、封面与流式播放",
+  "description": "面向汽水音乐（Soda Music）生态的第三方音源适配器。由于汽水音乐上游接口依赖字节系请求签名（X-Helios / X-Medusa）与 spade 音频流解密，本插件对接自建的开源桥接服务（如 go-music-api 或 qishui-api）。启用后在「连接配置」中填写你的服务地址与可选鉴权 Token / Cookie，即可直接检索汽水音乐曲库并推送至 Aura Player 队列播放。",
+  "category": "SOURCE",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minAppVersion": "1.0.0",
+  "author": "Aura Team",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/ColdP/Aura-Workshop",
+  "changelog": "初始发布：新增汽水音乐（Soda Music）HTTP JSON 音源适配器，默认兼容 go-music-api /api/v1/search 与流代理接口。",
+  "tags": ["汽水音乐", "Soda Music", "第三方音源", "go-music-api"],
+  "i18n": {
+    "en": {
+      "name": "Soda Music Source (Qishui)",
+      "summary": "Connect self-hosted Soda Music / Qishui bridges (go-music-api / qishui-api) for search and streaming",
+      "description": "Third-party audio source adapter for Soda Music (Qishui). Connects to self-hosted open-source API bridges such as go-music-api or qishui-api that handle request signing and stream decryption."
+    },
+    "ja": {
+      "name": "汽水音楽音源 (Soda Music)",
+      "summary": "go-music-api / qishui-api 互換ブリッジ経由で汽水音楽の検索と再生に対応",
+      "description": "汽水音楽（Soda Music）向けのサードパーティ音源アダプターです。自前ホストした go-music-api / qishui-api ブリッジに接続して楽曲検索とストリーミング再生を行えます。"
+    }
+  },
+  "payload": {
+    "source": {
+      "providerId": "qishui-music",
+      "protocol": "HTTP_JSON",
+      "displayName": "汽水音乐 (Soda Music)",
+      "baseUrl": "",
+      "capabilities": ["search", "stream", "artwork"],
+      "auth": {
+        "type": "BEARER",
+        "headerName": "Authorization",
+        "fields": ["baseUrl", "token"]
+      },
+      "endpoints": {
+        "searchPath": "/api/v1/search?platform=qishui&type=song&keyword={query}",
+        "streamUrlTemplate": "{baseUrl}/api/v1/stream?platform=qishui&id={id}",
+        "resultPath": "data.list",
+        "fieldMap": {
+          "id": "id",
+          "title": "name",
+          "artist": "artist",
+          "album": "album",
+          "durationMs": "duration",
+          "artworkUrl": "cover",
+          "streamUrl": "url"
+        }
+      }
+    }
+  }
+}
