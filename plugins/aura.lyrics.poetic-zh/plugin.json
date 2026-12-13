@@ -12,7 +12,11 @@
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
   "changelog": "初始发布：内置诗意中文歌词翻译风格提示词。",
-  "tags": ["AI 翻译", "诗意", "歌词"],
+  "tags": [
+    "AI 翻译",
+    "诗意",
+    "歌词"
+  ],
   "i18n": {
     "en": {
       "name": "Poetic Chinese Lyric Translation",

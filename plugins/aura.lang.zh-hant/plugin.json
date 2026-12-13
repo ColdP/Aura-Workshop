@@ -12,7 +12,11 @@
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
   "changelog": "初始發布：覆蓋核心設定、導覽與 Aura 工坊繁體中文詞條。",
-  "tags": ["繁體中文", "語言包", "I18n"],
+  "tags": [
+    "繁體中文",
+    "語言包",
+    "I18n"
+  ],
   "i18n": {
     "en": {
       "name": "Traditional Chinese UI Pack",

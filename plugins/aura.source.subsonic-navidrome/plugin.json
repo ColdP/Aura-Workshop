@@ -12,7 +12,12 @@
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
   "changelog": "初始发布：支持 OpenSubsonic search3、流式直链与专辑封面解析。",
-  "tags": ["Subsonic", "Navidrome", "私人曲库", "NAS"],
+  "tags": [
+    "Subsonic",
+    "Navidrome",
+    "私人曲库",
+    "NAS"
+  ],
   "i18n": {
     "en": {
       "name": "Subsonic / Navidrome Library",
@@ -31,10 +36,18 @@
       "protocol": "SUBSONIC",
       "displayName": "Subsonic / Navidrome",
       "baseUrl": "",
-      "capabilities": ["search", "stream", "artwork"],
+      "capabilities": [
+        "search",
+        "stream",
+        "artwork"
+      ],
       "auth": {
         "type": "SUBSONIC_QUERY",
-        "fields": ["baseUrl", "username", "password"]
+        "fields": [
+          "baseUrl",
+          "username",
+          "password"
+        ]
       },
       "endpoints": {
         "searchPath": "/rest/search3.view",

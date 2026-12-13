@@ -12,7 +12,11 @@
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
   "changelog": "初始发布：包含哈曼头戴 2018、哈曼入耳 2019 与近场参考监听三套预设。",
-  "tags": ["PEQ", "哈曼", "监听"],
+  "tags": [
+    "PEQ",
+    "哈曼",
+    "监听"
+  ],
   "i18n": {
     "en": {
       "name": "Harman & Studio Tuning",
@@ -42,12 +46,42 @@
           "attackMs": 20.0,
           "releaseMs": 160.0,
           "bands": [
-            { "frequency": 85.0, "gainDb": 3.2, "q": 0.707, "type": "LOW_SHELF" },
-            { "frequency": 230.0, "gainDb": -1.4, "q": 0.9, "type": "PEAK" },
-            { "frequency": 1600.0, "gainDb": 0.8, "q": 1.0, "type": "PEAK" },
-            { "frequency": 3100.0, "gainDb": 2.4, "q": 1.2, "type": "PEAK" },
-            { "frequency": 6200.0, "gainDb": -1.2, "q": 1.8, "type": "PEAK" },
-            { "frequency": 10500.0, "gainDb": 1.0, "q": 0.707, "type": "HIGH_SHELF" }
+            {
+              "frequency": 85.0,
+              "gainDb": 3.2,
+              "q": 0.707,
+              "type": "LOW_SHELF"
+            },
+            {
+              "frequency": 230.0,
+              "gainDb": -1.4,
+              "q": 0.9,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 1600.0,
+              "gainDb": 0.8,
+              "q": 1.0,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 3100.0,
+              "gainDb": 2.4,
+              "q": 1.2,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 6200.0,
+              "gainDb": -1.2,
+              "q": 1.8,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 10500.0,
+              "gainDb": 1.0,
+              "q": 0.707,
+              "type": "HIGH_SHELF"
+            }
           ]
         }
       },
@@ -66,11 +100,36 @@
           "attackMs": 20.0,
           "releaseMs": 160.0,
           "bands": [
-            { "frequency": 65.0, "gainDb": 3.8, "q": 0.707, "type": "LOW_SHELF" },
-            { "frequency": 260.0, "gainDb": -1.8, "q": 0.95, "type": "PEAK" },
-            { "frequency": 2800.0, "gainDb": 2.6, "q": 1.1, "type": "PEAK" },
-            { "frequency": 5500.0, "gainDb": -1.6, "q": 1.6, "type": "PEAK" },
-            { "frequency": 11000.0, "gainDb": 1.4, "q": 0.707, "type": "HIGH_SHELF" }
+            {
+              "frequency": 65.0,
+              "gainDb": 3.8,
+              "q": 0.707,
+              "type": "LOW_SHELF"
+            },
+            {
+              "frequency": 260.0,
+              "gainDb": -1.8,
+              "q": 0.95,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 2800.0,
+              "gainDb": 2.6,
+              "q": 1.1,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 5500.0,
+              "gainDb": -1.6,
+              "q": 1.6,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 11000.0,
+              "gainDb": 1.4,
+              "q": 0.707,
+              "type": "HIGH_SHELF"
+            }
           ]
         }
       },
@@ -89,10 +148,30 @@
           "attackMs": 25.0,
           "releaseMs": 180.0,
           "bands": [
-            { "frequency": 110.0, "gainDb": -0.8, "q": 0.707, "type": "LOW_SHELF" },
-            { "frequency": 340.0, "gainDb": -1.2, "q": 1.0, "type": "PEAK" },
-            { "frequency": 2400.0, "gainDb": 1.0, "q": 1.0, "type": "PEAK" },
-            { "frequency": 8500.0, "gainDb": 0.6, "q": 0.707, "type": "HIGH_SHELF" }
+            {
+              "frequency": 110.0,
+              "gainDb": -0.8,
+              "q": 0.707,
+              "type": "LOW_SHELF"
+            },
+            {
+              "frequency": 340.0,
+              "gainDb": -1.2,
+              "q": 1.0,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 2400.0,
+              "gainDb": 1.0,
+              "q": 1.0,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 8500.0,
+              "gainDb": 0.6,
+              "q": 0.707,
+              "type": "HIGH_SHELF"
+            }
           ]
         }
       }

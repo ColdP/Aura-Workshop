@@ -12,7 +12,12 @@
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
   "changelog": "初始发布：支持 WebDAV PROPFIND 音频文件发现与 Basic 鉴权。",
-  "tags": ["WebDAV", "Alist", "NAS", "云盘"],
+  "tags": [
+    "WebDAV",
+    "Alist",
+    "NAS",
+    "云盘"
+  ],
   "i18n": {
     "en": {
       "name": "WebDAV / Alist Audio Source",
@@ -31,13 +36,30 @@
       "protocol": "WEBDAV",
       "displayName": "WebDAV / Alist",
       "baseUrl": "",
-      "capabilities": ["browse", "search", "stream"],
+      "capabilities": [
+        "browse",
+        "search",
+        "stream"
+      ],
       "auth": {
         "type": "BASIC",
-        "fields": ["baseUrl", "username", "password"]
+        "fields": [
+          "baseUrl",
+          "username",
+          "password"
+        ]
       },
       "endpoints": {
-        "supportedExtensions": ["flac", "mp3", "m4a", "aac", "ogg", "opus", "wav", "alac"]
+        "supportedExtensions": [
+          "flac",
+          "mp3",
+          "m4a",
+          "aac",
+          "ogg",
+          "opus",
+          "wav",
+          "alac"
+        ]
       }
     }
   }

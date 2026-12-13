@@ -1,26 +1,31 @@
 {
   "schemaVersion": 1,
   "id": "aura.source.qishui-music",
-  "name": "汽水音乐音源 (Soda Music)",
+  "name": "汽水音乐",
   "summary": "无需配置服务器，支持抖音/汽水扫码登录与 Cookie 直连官方接口，同时保留自建 API 高级覆盖",
   "description": "免自建服务器、直接登录即可使用的汽水音乐（Soda Music）官方直连音源插件：支持在 Mochi Sheet 内通过抖音/汽水 App 扫码登录或粘贴 Cookie 直连官方接口检索与解析曲目；无需配置任何服务器地址。如需使用自建 go-music-api / qishui-api 服务，可在高级选项中开启自建 API 覆盖。",
   "category": "SOURCE",
-  "version": "1.2.0",
-  "versionCode": 3,
+  "version": "1.2.1",
+  "versionCode": 4,
   "minAppVersion": "1.0.0",
   "author": "Aura Team",
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
-  "changelog": "v1.2.0：新增汽水音乐官方直连扫码登录与 Cookie 登录，彻底免去服务器地址配置；自建 API 移至高级开关按需启用。",
-  "tags": ["汽水音乐", "Soda Music", "扫码登录", "官方直连"],
+  "changelog": "v1.2.1：改为官方网页内嵌登录（自动同步 Cookie），彻底解决扫码接口风控拦截问题，并精简插件名称。",
+  "tags": [
+    "汽水音乐",
+    "Soda Music",
+    "扫码登录",
+    "官方直连"
+  ],
   "i18n": {
     "en": {
-      "name": "Soda Music Source (Qishui)",
+      "name": "Soda Music Source",
       "summary": "Direct QR code & Cookie login with no server setup required, plus optional self-hosted API override",
       "description": "Direct-login Soda Music (Qishui) audio source plugin. Sign in via Douyin/Soda QR code or Cookie directly in Aura Player without configuring any server URL, with an optional advanced self-hosted API override."
     },
     "ja": {
-      "name": "汽水音楽音源 (Soda Music)",
+      "name": "汽水音楽音源",
       "summary": "サーバー設定不要、QRコード・Cookieログインで直接利用できる汽水音楽音源",
       "description": "サーバー設定なしでQRコードまたはCookieログインにより直接利用できる汽水音楽音源プラグインです。自前APIサーバーへの切替も詳細設定から利用可能です。"
     }
@@ -30,13 +35,23 @@
       "providerId": "qishui-music",
       "protocol": "QISHUI_BUILTIN",
       "builtinApi": true,
-      "displayName": "汽水音乐 (Soda Music)",
+      "displayName": "汽水音乐",
       "baseUrl": "",
-      "capabilities": ["login", "search", "stream", "artwork", "share_link"],
+      "capabilities": [
+        "login",
+        "search",
+        "stream",
+        "artwork",
+        "share_link"
+      ],
       "auth": {
         "type": "QISHUI_DIRECT",
         "headerName": "Authorization",
-        "fields": ["cookie", "baseUrl", "token"]
+        "fields": [
+          "cookie",
+          "baseUrl",
+          "token"
+        ]
       },
       "endpoints": {
         "searchPath": "/api/v1/search?platform=qishui&type=song&keyword={query}",

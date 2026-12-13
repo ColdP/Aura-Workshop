@@ -12,7 +12,11 @@
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
   "changelog": "初始发布：东京夜雨主题与霓虹挖孔光环预设。",
-  "tags": ["东京夜景", "雨雪", "霓虹"],
+  "tags": [
+    "东京夜景",
+    "雨雪",
+    "霓虹"
+  ],
   "i18n": {
     "en": {
       "name": "Tokyo Night Rain Atmosphere",

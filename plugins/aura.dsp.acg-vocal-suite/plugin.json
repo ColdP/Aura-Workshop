@@ -12,7 +12,11 @@
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
   "changelog": "初始发布：新增清澈女声、City Pop 律动、交响大厅三套预设。",
-  "tags": ["人声", "ACG", "声场"],
+  "tags": [
+    "人声",
+    "ACG",
+    "声场"
+  ],
   "i18n": {
     "en": {
       "name": "ACG Vocal & Stage Suite",
@@ -42,11 +46,36 @@
           "attackMs": 18.0,
           "releaseMs": 140.0,
           "bands": [
-            { "frequency": 100.0, "gainDb": -1.0, "q": 0.707, "type": "LOW_SHELF" },
-            { "frequency": 320.0, "gainDb": -2.0, "q": 1.1, "type": "PEAK" },
-            { "frequency": 2200.0, "gainDb": 2.6, "q": 0.95, "type": "PEAK" },
-            { "frequency": 6400.0, "gainDb": -2.4, "q": 2.0, "type": "PEAK" },
-            { "frequency": 11500.0, "gainDb": 2.2, "q": 0.707, "type": "HIGH_SHELF" }
+            {
+              "frequency": 100.0,
+              "gainDb": -1.0,
+              "q": 0.707,
+              "type": "LOW_SHELF"
+            },
+            {
+              "frequency": 320.0,
+              "gainDb": -2.0,
+              "q": 1.1,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 2200.0,
+              "gainDb": 2.6,
+              "q": 0.95,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 6400.0,
+              "gainDb": -2.4,
+              "q": 2.0,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 11500.0,
+              "gainDb": 2.2,
+              "q": 0.707,
+              "type": "HIGH_SHELF"
+            }
           ]
         }
       },
@@ -65,11 +94,36 @@
           "attackMs": 24.0,
           "releaseMs": 150.0,
           "bands": [
-            { "frequency": 75.0, "gainDb": 3.4, "q": 0.707, "type": "LOW_SHELF" },
-            { "frequency": 180.0, "gainDb": 1.4, "q": 0.9, "type": "PEAK" },
-            { "frequency": 500.0, "gainDb": -1.6, "q": 1.0, "type": "PEAK" },
-            { "frequency": 3200.0, "gainDb": 1.8, "q": 1.0, "type": "PEAK" },
-            { "frequency": 9500.0, "gainDb": 1.6, "q": 0.707, "type": "HIGH_SHELF" }
+            {
+              "frequency": 75.0,
+              "gainDb": 3.4,
+              "q": 0.707,
+              "type": "LOW_SHELF"
+            },
+            {
+              "frequency": 180.0,
+              "gainDb": 1.4,
+              "q": 0.9,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 500.0,
+              "gainDb": -1.6,
+              "q": 1.0,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 3200.0,
+              "gainDb": 1.8,
+              "q": 1.0,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 9500.0,
+              "gainDb": 1.6,
+              "q": 0.707,
+              "type": "HIGH_SHELF"
+            }
           ]
         }
       },
@@ -88,10 +142,30 @@
           "attackMs": 30.0,
           "releaseMs": 220.0,
           "bands": [
-            { "frequency": 70.0, "gainDb": 2.0, "q": 0.707, "type": "LOW_SHELF" },
-            { "frequency": 420.0, "gainDb": -1.2, "q": 0.9, "type": "PEAK" },
-            { "frequency": 1800.0, "gainDb": 1.4, "q": 0.9, "type": "PEAK" },
-            { "frequency": 8500.0, "gainDb": 1.8, "q": 0.707, "type": "HIGH_SHELF" }
+            {
+              "frequency": 70.0,
+              "gainDb": 2.0,
+              "q": 0.707,
+              "type": "LOW_SHELF"
+            },
+            {
+              "frequency": 420.0,
+              "gainDb": -1.2,
+              "q": 0.9,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 1800.0,
+              "gainDb": 1.4,
+              "q": 0.9,
+              "type": "PEAK"
+            },
+            {
+              "frequency": 8500.0,
+              "gainDb": 1.8,
+              "q": 0.707,
+              "type": "HIGH_SHELF"
+            }
           ]
         }
       }

@@ -12,7 +12,11 @@
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
   "changelog": "初始发布：J-Pop / Vocaloid 歌词翻译风格预设。",
-  "tags": ["日语", "J-Pop", "AI 翻译"],
+  "tags": [
+    "日语",
+    "J-Pop",
+    "AI 翻译"
+  ],
   "i18n": {
     "en": {
       "name": "Natural J-Pop Lyric Translation",

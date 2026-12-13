@@ -12,7 +12,11 @@
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
   "changelog": "初始发布：适配 Aura 极光背景与封面联动挖孔光环。",
-  "tags": ["极光", "光环", "主题"],
+  "tags": [
+    "极光",
+    "光环",
+    "主题"
+  ],
   "i18n": {
     "en": {
       "name": "Aurora Fluid Glass Theme",
