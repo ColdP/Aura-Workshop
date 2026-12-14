@@ -5,13 +5,13 @@
   "summary": "用声明式 JSON 对接自建音乐服务，支持分页搜索和同源播放鉴权",
   "description": "通过 JSON 字段映射接入自建音乐服务。兼容旧版搜索端点，并可通过 offset 和 limit 分页。支持可选的推荐和榜单端点、相对媒体地址及 Bearer 令牌鉴权。",
   "category": "SOURCE",
-  "version": "1.1.0",
-  "versionCode": 3,
+  "version": "1.1.1",
+  "versionCode": 4,
   "minAppVersion": "1.0.0",
   "author": "Aura Team",
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
-  "changelog": "加入可选分页搜索路径，支持旧搜索端点回退、相对媒体地址和同源播放鉴权。",
+  "changelog": "修复自建服务 Bearer 令牌配置项。",
   "tags": [
     "HTTP API",
     "自定义音源",
@@ -41,12 +41,12 @@
       ],
       "auth": {
         "type": "BEARER",
-        "headerName": "Authorization",
-        "fields": [
-          "baseUrl",
-          "token"
-        ]
+        "headerName": "Authorization"
       },
+      "fields": [
+        "baseUrl",
+        "token"
+      ],
       "endpoints": {
         "searchPath": "/api/search?q={query}",
         "pagedSearchPath": "/api/search?q={query}&offset={offset}&limit={limit}",

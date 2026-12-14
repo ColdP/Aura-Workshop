@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="deck.css"><script defer src="deck.js"></script>
+</head><body>
+<main>
+<section>
+<div class="tape">
+<header><b>A</b><span id="title">…</span></header>
+<div id="artist"></div>
+<div class="window"><i></i><i></i></div>
+<div class="edge"></div>
+</div>
+<div class="clock"><time id="pos">0:00</time><time id="end">–:––</time></div>
+<input id="line" type="range" value="0" min="0" max="0" step="100">
+<nav>
+<a href="aura-mod://previous" id="prev">◀◀</a>
+<a href="aura-mod://toggle" id="toggle">▶</a>
+<a href="aura-mod://next" id="next">▶▶</a>
+</nav>
+</section>
+<aside>
+<nav id="rates"><a href="aura-mod://speed/75">0.75×</a><a href="aura-mod://speed/100">1×</a><a href="aura-mod://speed/125">1.25×</a><a href="aura-mod://speed/150">1.5×</a></nav>
+<button id="mark" disabled>＋</button>
+<nav id="marks"></nav><small id="hint"></small>
+</aside>
+</main></body></html>

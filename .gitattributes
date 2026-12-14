@@ -1,0 +1,4 @@
+plugins/*/plugin.json text eol=lf
+plugins/*/panel/** text=auto eol=lf
+*.png binary
+*.zip binary

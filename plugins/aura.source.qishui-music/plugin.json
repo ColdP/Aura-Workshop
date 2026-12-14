@@ -5,13 +5,13 @@
   "summary": "内置方式支持抖音账号登录和曲库检索，自建 API 支持 Bearer 令牌鉴权",
   "description": "支持内置汽水曲库检索、分享链接、推荐内容和抖音账号登录。配置自建 API 后，搜索、首页推荐、榜单和同源播放可使用 Bearer 令牌。恢复内置模式后可继续使用已保存的登录状态。",
   "category": "SOURCE",
-  "version": "1.3.2",
-  "versionCode": 7,
+  "version": "1.3.3",
+  "versionCode": 8,
   "minAppVersion": "1.0.0",
   "author": "Aura Team",
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/ColdP/Aura-Workshop",
-  "changelog": "自建 API 复用 Bearer 令牌，首页与搜索使用同一来源，恢复内置模式时保留汽水登录状态。",
+  "changelog": "修复自建 API 的令牌配置项，保留内置登录和自建服务切换。",
   "tags": [
     "汽水音乐",
     "首页替换",
@@ -49,13 +49,13 @@
       ],
       "auth": {
         "type": "BEARER",
-        "headerName": "Authorization",
-        "fields": [
-          "cookie",
-          "baseUrl",
-          "token"
-        ]
+        "headerName": "Authorization"
       },
+      "fields": [
+        "cookie",
+        "baseUrl",
+        "token"
+      ],
       "endpoints": {
         "searchPath": "/api/v1/search?platform=qishui&type=song&keyword={query}",
         "homePath": "/api/v1/recommend?platform=qishui",

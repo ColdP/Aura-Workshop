@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura 工坊插件"
+  short_description: "生成、检查并打包 Aura Player 的 JSON 插件和 ZIP Mod"
+  default_prompt: "请用 $aura-workshop-plugin 生成一个带播放场景和打点面板的 Aura 工坊 ZIP Mod，校验后交付。"

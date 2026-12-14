@@ -6,11 +6,17 @@
 
 ---
 
+## 用 Agent 创建插件
+
+将 [aura-workshop-plugin](skills/aura-workshop-plugin/SKILL.md) 所在的整个目录复制到 Agent 的技能目录，保留 `scripts` 与 `references`。校验与打包使用 Python 3.9+，含图片时需要 Pillow。播放场景和 ZIP 需要客户端支持对应功能。
+
+> 用 `$aura-workshop-plugin` 生成一个 ZIP Mod，为长节目添加回退 15 秒的快捷操作，并提供可打点回听的面板。交付可导入文件并校验。
+
 ## 核心特性
 
-- **安全声明式架构**：所有插件均采用结构化 JSON 清单（`schemaVersion: 1`），不包含任意可执行字节码或原生二进制，导入前经过严格字段与参数边界校验。
+- **JSON 与 ZIP Mod**。保留 JSON 清单，ZIP 还可携带原生界面 PNG 材质与 HTML、CSS、JavaScript 面板。导入[卷带](plugins/aura.mod.spool/aura.mod.spool.zip)后在播放器「更多」中打开面板，选择同名主题应用材质。只打开可信作者的面板。
 - **即开即用与无损回滚**：在 Aura Player 的「设置 → 挖孔光环 → Aura 工坊」中可一键安装、启用、停用或更新插件；停用主题、歌词或语言包类插件时自动恢复启用前的用户配置。
-- **双端仓库源与离线导入**：默认支持 GitHub Raw 与 jsDelivr CDN 镜像自动回退，也支持在客户端中添加第三方仓库源或直接导入本地 `.auraplugin.json` / `.json` 文件。
+- **双端仓库源与离线导入**：默认支持 GitHub Raw 与 jsDelivr CDN 镜像自动回退，也支持在客户端中添加第三方仓库源或直接导入本地 `.auraplugin.json` / `.json` / `.zip` 文件。
 
 ---
 

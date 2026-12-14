@@ -6,19 +6,73 @@
     "description": "Aura Player 官方维护的音效调校、界面主题、歌词视觉与语言扩展仓库",
     "homepage": "https://github.com/ColdP/Aura-Workshop",
     "maintainer": "ColdP",
-    "updatedAt": "2026-12-13"
+    "updatedAt": "2026-12-14"
   },
   "plugins": [
+    {
+      "id": "aura.mod.spool",
+      "name": "卷带",
+      "summary": "磁带机播放面板，随听随打点，随时跳回精彩片段",
+      "category": "THEME",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Aura Team",
+      "tags": [
+        "Mod",
+        "ZIP",
+        "磁带机"
+      ],
+      "sizeBytes": 788959,
+      "verified": false,
+      "i18n": {
+        "en": {
+          "name": "Spool",
+          "summary": "A cassette deck with live cue points and speed controls"
+        },
+        "ja": {
+          "name": "リール",
+          "summary": "テープデッキで再生位置を記録し、好きな場面を聞き直せます"
+        }
+      },
+      "manifestPath": "plugins/aura.mod.spool/aura.mod.spool.zip"
+    },
+    {
+      "id": "aura.theme.interlude",
+      "name": "幕间",
+      "summary": "长节目一键回听，横屏展开唱片墙，夜间收起音量条",
+      "category": "THEME",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Aura Team",
+      "tags": [
+        "场景",
+        "长音频",
+        "横屏"
+      ],
+      "sizeBytes": 3153,
+      "verified": false,
+      "i18n": {
+        "en": {
+          "name": "Interlude",
+          "summary": "Replay long tracks, browse a landscape cover wall and hide volume at night"
+        },
+        "ja": {
+          "name": "幕間",
+          "summary": "長い曲の聞き直し、横画面のジャケット一覧、夜間の音量バー非表示"
+        }
+      },
+      "manifestPath": "plugins/aura.theme.interlude/plugin.json"
+    },
     {
       "id": "aura.source.qishui-music",
       "name": "汽水音乐",
       "summary": "内置方式支持抖音账号登录和曲库检索，自建 API 支持 Bearer 令牌鉴权",
       "category": "SOURCE",
-      "version": "1.3.2",
-      "versionCode": 7,
+      "version": "1.3.3",
+      "versionCode": 8,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 2982,
+      "sizeBytes": 2934,
       "tags": [
         "汽水音乐",
         "首页替换",
@@ -42,11 +96,11 @@
       "name": "阿里云盘与 NAS 曲库",
       "summary": "在本地音乐库挂载阿里云盘和 WebDAV NAS，支持分别配置根目录",
       "category": "SOURCE",
-      "version": "1.1.0",
-      "versionCode": 2,
+      "version": "1.1.1",
+      "versionCode": 3,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 2647,
+      "sizeBytes": 2577,
       "tags": [
         "阿里云盘",
         "NAS",
@@ -71,15 +125,16 @@
       "name": "Subsonic / Navidrome 私人曲库",
       "summary": "连接 Navidrome、Airsonic、Gonic 等 OpenSubsonic 服务，支持曲库检索与无损流式播放",
       "category": "SOURCE",
-      "version": "1.0.0",
-      "versionCode": 1,
+      "version": "1.0.1",
+      "versionCode": 2,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 2257,
+      "sizeBytes": 2170,
       "tags": [
         "Subsonic",
         "Navidrome",
-        "私人曲库"
+        "私人曲库",
+        "NAS"
       ],
       "i18n": {
         "en": {
@@ -98,15 +153,16 @@
       "name": "WebDAV / Alist 私人音源",
       "summary": "挂载 Alist 与标准 WebDAV 音频目录，自动筛选 FLAC / MP3 / M4A 并流式播放",
       "category": "SOURCE",
-      "version": "1.0.0",
-      "versionCode": 1,
+      "version": "1.0.1",
+      "versionCode": 2,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 2165,
+      "sizeBytes": 2092,
       "tags": [
         "WebDAV",
         "Alist",
-        "NAS"
+        "NAS",
+        "云盘"
       ],
       "i18n": {
         "en": {
@@ -125,11 +181,11 @@
       "name": "通用第三方音源适配器",
       "summary": "用声明式 JSON 对接自建音乐服务，支持分页搜索和同源播放鉴权",
       "category": "SOURCE",
-      "version": "1.1.0",
-      "versionCode": 3,
+      "version": "1.1.1",
+      "versionCode": 4,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 2632,
+      "sizeBytes": 2563,
       "tags": [
         "HTTP API",
         "自定义音源",
@@ -156,7 +212,7 @@
       "versionCode": 1,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 5454,
+      "sizeBytes": 5274,
       "tags": [
         "PEQ",
         "哈曼",
@@ -183,7 +239,7 @@
       "versionCode": 1,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 5304,
+      "sizeBytes": 5130,
       "tags": [
         "人声",
         "ACG",
@@ -210,7 +266,7 @@
       "versionCode": 2,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 2325,
+      "sizeBytes": 2278,
       "tags": [
         "极光",
         "光环",
@@ -237,7 +293,7 @@
       "versionCode": 2,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 2415,
+      "sizeBytes": 2364,
       "tags": [
         "东京夜景",
         "雨雪",
@@ -264,7 +320,7 @@
       "versionCode": 2,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 1954,
+      "sizeBytes": 1918,
       "tags": [
         "AI 翻译",
         "诗意",
@@ -291,7 +347,7 @@
       "versionCode": 2,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 1999,
+      "sizeBytes": 1963,
       "tags": [
         "日语",
         "J-Pop",
@@ -318,7 +374,7 @@
       "versionCode": 4,
       "author": "Aura Team",
       "verified": true,
-      "sizeBytes": 161308,
+      "sizeBytes": 158691,
       "tags": [
         "繁體中文",
         "語言包",

@@ -6,7 +6,7 @@
 
 ## 1. 安全与设计原则
 
-1. **纯声明式数据**：插件包必须是 UTF-8 编码的 JSON 文件，单文件大小上限为 **1 MB**（支持全量多语言词条包）。禁止包含可执行脚本、DEX、原生库或隐蔽外链跳转。
+1. **清单与 Mod**。清单采用 UTF-8 JSON，最大 1 MiB。ZIP 可额外包含原生材质和用户主动打开的脚本面板。禁止 DEX、原生库和外链跳转。
 2. **严格边界校验**：所有数值参数（如 EQ 频点、增益、Q 值、挖孔光环描边宽度与透明度）均在导入与启用阶段经过客户端边界校验，非法插件将被拒绝加载。
 3. **非侵入式选项注册与无损生命周期**：
    - **永不静默覆盖**：所有类型的插件在工坊中启用时，**仅向 Aura 对应原生设置页注册可选项**，不会自动替换用户现有的界面主题、歌词风格、语言、音效预设或首页内容来源；支持同时启用多个同类插件并在设置中自由切换。
@@ -103,7 +103,7 @@
 
 用于接入第三方音乐服务、自建曲库或自定义解析接口。启用后，音源插件自动获得与原生平台一致的一级入口权限：
 - **替换首页内容**：可在「设置 → 云端 → 通用 → 首页内容」中选择该插件，直接接管 App 首页展示每日推荐、热门榜单、账号卡片与曲库检索。
-- **替换或并列云端页**：可在「设置 → 云端 → 通用 → 云端内容显示」中单独显示该音源，或在「全部显示」中与网易云 / QQ 音乐并列展示。
+- **替换或并列云端页**：可在「设置 → 云端 → 通用 → 云端内容显示」中单独展示音源内容。「全部显示」会列出每个已启用音源的入口，点入即可浏览其内容。推荐歌单和排行榜使用 Aura 的通用歌单详情页。
 - **独立云端设置 Tab**：自动在「设置 → 云端」顶部 `SoftGlassHeaderTabs` 中生成独立分页。
 - **全局搜索直达**：自动在全局搜索顶部出现「工坊音源」分段 Tab，支持实时搜歌与一键播放。
 
@@ -121,9 +121,9 @@
     "capabilities": ["login", "home", "cloud_hub", "charts", "search", "stream", "artwork"],
     "auth": {
       "type": "BEARER",
-      "headerName": "Authorization",
-      "fields": ["baseUrl", "token"]
+      "headerName": "Authorization"
     },
+    "fields": ["baseUrl", "token"],
     "endpoints": {
       "searchPath": "/api/search?q={query}",
       "homePath": "/api/recommend",
@@ -146,9 +146,13 @@
 
 - `protocol`：`QISHUI_BUILTIN`（汽水音乐官方网页登录直连 + 可选自建 API 覆盖）| `SUBSONIC`（OpenSubsonic REST API，自动支持 `/rest/getRandomSongs.view` 首页发现）| `WEBDAV`（标准 PROPFIND 目录浏览）| `HTTP_JSON`（通用 JSON 首页推荐、榜单、搜索与流地址模板映射）。
 - `builtinApi` (`Boolean`, 可选)：声明为 `true` 时支持零配置直连，自建 `baseUrl` 将自动折叠进「高级：自建 API 服务器」按需开启。
-- `auth.type`：`NONE` | `BASIC` | `BEARER` | `HEADER` | `SUBSONIC_QUERY` | `QISHUI_DIRECT`。
+- `source.fields` 与 `source.auth` 同级，声明表单字段名。客户端会读取 `baseUrl`、`username`、`password`、`token`、`rootPath`、`nasRootPath` 等字段名。汽水音乐沿用内置登录。清单中只写字段名，账号信息由用户在客户端填写。
+- `auth.type` 支持 `NONE`、`BASIC`、`BEARER`、`HEADER`、`SUBSONIC_QUERY`、`QISHUI_DIRECT`。阿里云盘与 NAS 专用协议 `ALIYUN_NAS` 使用 `MULTI`。
 - `endpoints.homePath` / `endpoints.chartsPath`（可选）：用于填充接管后的「首页」与「云端」页面推荐流与榜单区块。
-- `endpoints.searchPath`：支持 `{query}` URL 编码占位符；`resultPath` 使用点号路径（如 `data.items`）定位歌曲数组；`fieldMap` 映射每条结果的字段。
+- `endpoints.searchPath` 支持 URL 编码后的 `{query}`；`resultPath` 使用点号路径（如 `data.items`）定位歌曲数组；`fieldMap` 映射每条结果的字段。
+- HTTP JSON 搜索可在 `pagedSearchPath` 声明分页，保留 `searchPath` 用于兼容旧版；也可直接在 `searchPath` 中声明分页，例如 `/api/search?q={query}&offset={offset}&limit={limit}`。Aura 从 `offset=0` 开始，每次请求 40 条。接口应保持结果顺序、返回稳定且唯一的歌曲 ID，并在末页返回剩余条目。Subsonic 使用 `search3` 的 `songOffset` 分页。
+- HTTP JSON 的 `homePath`、`chartsPath` 和 `searchPath` 使用相同的歌曲数组映射。响应中的相对播放和封面地址以配置的服务地址为基准。搜索、首页与同源播放请求共用 Basic、Bearer 或自定义请求头配置。跨来源的媒体地址应使用服务端提供的签名直链。
+- Subsonic 可用 `getLyrics` 提供歌词。WebDAV 可在音频所在目录提供同名 `.lrc` 文件。Aura 通过内置歌词解析和显示链路处理这些歌词。
 - **命名规范**：插件名称（`name` 及 `i18n.*.name`）应简短直观，**不要包含中英文括号后缀**（如 `(Soda Music)`、`(HTTP JSON)`），以便在顶部 TabRow 与 Mochi Sheet 标题中清晰展示。
 
 ---
@@ -198,7 +202,7 @@
 
 ### 4.2 `THEME`（界面主题）
 
-在 `payload` 中可选择性配置 `nowPlaying` 与 `cutoutRing`：
+在 `payload` 中可组合配置 `nowPlaying`、`cutoutRing` 与 `scenes`，至少提供一项。静态主题示例：
 
 ```json
 "payload": {
@@ -229,6 +233,29 @@
 - `lyricTheme`：`BLUR` | `DEEP_STAR_SEA` | `AFTERGLOW_SHORE` | `STREAMING_SHADOWS` | `LIGHT_YEAR_DRIFT` | `NEON_CITY` | `WIND_LETTER` | `STAR_MOON` | `LIME_SODA` | `MONET_GARDEN` | `FADED_FILM` | `TOKYO_CITYSCAPE`
 - `weatherStyle`：`RAIN` | `SNOW` | `SLEET` | `DRIZZLE` | `STORM` | `MIST` | `CLOUD` | `SUN` | `STARS` | `OFF`
 - `cutoutRing.colorMode`：`FOLLOW_THEME` | `FOLLOW_COVER` | `CUSTOM`
+
+#### 播放场景与快捷操作
+
+[幕间](../plugins/aura.theme.interlude/plugin.json) 是完整示例。仅在用户选中主题后，播放器才按数组顺序采用首个匹配场景。未命中时沿用基础设置。场景外观仅影响渲染，不写入用户偏好。背屏按自身方向和原有跟随设置解析。旧版客户端无法安装只含场景的主题。
+
+```json
+{
+  "scenes": [
+    {
+      "when": { "minSeconds": 600 },
+      "appearance": { "playerTheme": "MATERIAL", "showAudioInfo": false },
+      "shortcuts": [{ "seekSeconds": -15 }, { "speedPercent": 125 }]
+    },
+    { "when": { "dark": true }, "shortcuts": [{ "sleepMinutes": 20 }] }
+  ]
+}
+```
+
+- 每个主题允许 1–16 个场景。每个场景至少提供一个外观字段或快捷操作。省略或留空 `when` 仅允许在末项。未知场景字段、错误类型和越界值会导致导入失败。
+- `when` 内条件须同时满足。`source` 为 `LOCAL`、`CLOUD` 或 `WORKSHOP`，工坊来源优先归类。`artist` 为 1–80 字符的歌手名子串，忽略大小写。`minSeconds` 为 1–86400 的整数，按曲目元数据判断，时长未知时不匹配。`landscape` 与 `dark` 为布尔值，分别对应横屏和系统深色模式。
+- `appearance` 支持上面的 `playerTheme`、`playerColorTheme`、`glowProgressStyle`，另支持布尔值 `showVolume`、`showAudioInfo`、`immersiveLyrics`。各布局沿用原生显示限制。
+- `coverTheme` 可选 `SQUARE`、`COVERFLOW`、`TILED`。`coverAnimation` 可选 `DEFAULT`、`CARD`、`BLUR`、`COVER`、`PAGE`、`STACK`、`VERTICAL_FLIP`、`HORIZONTAL_FLIP`。`materialBackground` 可选 `MATERIAL`、`BLUR`、`AURORA`、`AURORA_BLUR`。
+- `shortcuts` 最多 4 项，按顺序去重。每项仅含一个整数。相对跳转 `seekSeconds` 为 −120 至 120 且非零，倍速百分比 `speedPercent` 为 50–200，定时关闭 `sleepMinutes` 为 1–120。播放器在「更多」顶部生成原生按钮，仅响应用户点按。切换主题不会撤销已点按的倍速或定时。
 
 ---
 
@@ -263,7 +290,35 @@
 
 ---
 
-## 5. 审核与发布检查清单
+## 5. ZIP Mod v1
+
+[卷带源码](../plugins/aura.mod.spool/) 展示了一个磁带机面板。用 Python 3.9 或更新版本（含图片时需要 Pillow）从仓库根目录执行 `python pack_mod.py plugins/aura.mod.spool`，在插件目录得到同名 ZIP。索引的 `manifestPath` 指向 ZIP，`sizeBytes` 取最终压缩包大小。清单、索引的 ID、分类、版本号必须一致。旧客户端不支持此格式。
+
+### 目录与生命周期
+
+根目录放 `plugin.json`。沿用 schema 1 和 `category: THEME`，并在 `payload` 中设置整数 `modVersion` 为 1。至少包含一张原生材质或 `panel/index.html`。原有静态设置和场景均可一起使用。其他类别也可只将清单放入 ZIP。
+
+- `textures/player.png`、`mini.png` 和 `rear.png` 在对应的原生背景上按比例裁切覆盖。透明度由图片决定。背屏纯黑或息屏模式不加载背屏图。
+- `textures/play.png`、`pause.png`、`next.png` 和 `previous.png` 作用于使用通用 PlayerButton 的控件。保留原点击范围与无障碍描述。请使用方形透明 PNG。
+- 启用后可从播放器「更多」打开独立面板。可同时启用多个面板。仅选中的界面主题提供原生材质。关闭面板会销毁页面，已执行的原生播放操作继续生效。
+- ZIP 最多 8 MiB、96 项，展开后合计最多 16 MiB。每个资源最多 4 MiB，图片单边最多 4096 像素，总计最多 1200 万像素。文件路径最长 160 字符。使用英文、数字、短横线、下划线和正斜线，不嵌套外层目录。
+
+### 自定义面板
+
+从 `panel/index.html` 引用包内独立 JS、CSS、PNG、JPG、WebP 或 WOFF2。使用相对路径。禁止内联脚本、内联样式和外部依赖。宿主限制网络加载、文件访问和页面跳转，不向脚本暴露 Android 对象。面板仍能运行作者的 JavaScript 并读到当前曲目信息，请审核脚本后再打开。
+
+宿主向可见页面发送 JSON 字符串消息。曲目令牌 `track` 在本次打开期间标识当前曲目，换曲会改变。其余字段有 `language`、`title`、`artist`、`album`、`playing`、`speed`、毫秒数 `position` 和 `duration`。用 `textContent` 显示曲目信息。
+
+```js
+window.addEventListener("message", event => {
+  const state = JSON.parse(event.data)
+  if (state.type === "aura.state") document.querySelector("h1").textContent = state.title
+})
+```
+
+在主页面用链接触发原生动作，例如 `<a href="aura-mod://toggle">播放或暂停</a>`。须由 WebView 识别到用户手势。支持 `toggle`、`previous`、`next`、`seek/30000`（绝对毫秒）、`speed/125`（50–200 的整数百分比）和 `sleep/30`（1–120 分钟）。脚本可以自定义控件、组合播放状态和临时数据，不能在后台定时发出这些指令。
+
+## 6. 审核与发布检查清单
 
 - [ ] 所有 JSON 均通过语法校验且编码为 UTF-8（无 BOM）
 - [ ] `registry.json` 中的 `id`、`version`、`versionCode` 与对应 `plugin.json` 完全一致

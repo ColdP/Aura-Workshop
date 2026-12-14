@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+body{background:#171815;color:#e9e0cb;margin:0;font:16px monospace}
+main{padding:6vw 5vw;display:grid;gap:22px;max-width:580px;margin:auto}
+.tape{position:relative;background:#e8dfc8;color:#24231d;padding:5% 6% 0;border-radius:8px;box-shadow:0 6px #857d6d,0 9px 15px #0009;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;font:bold clamp(19px,5.5vw,30px) sans-serif;border-bottom:2px solid;padding-bottom:6px}
+b{padding:3px 9px;background:#22231f;color:#faf3da}
+span,#artist{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#artist{margin:5px 0 9%}
+.window{display:flex;justify-content:space-between;padding:3%;background:#252522;border:4px solid #191a16;border-radius:100px;position:relative}
+.window:before{content:"";position:absolute;inset:32% 28%;background:repeating-linear-gradient(90deg,#f2e1bf 0 2px,transparent 2px 11px);opacity:.5}
+i{width:25%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#20221f 20%,transparent 21% 46%,#dbd5be 47% 58%,#797466 59% 61%,#151612 62%),repeating-conic-gradient(#e6dfc9 0 12deg,transparent 12deg 60deg);animation:spin 3s linear infinite paused}
+.running i{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.edge{height:32px;margin:8% -12% 0;background:linear-gradient(#de5828 0 30%,#ec9136 30% 60%,#d4b551 60%)}
+.clock,nav{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.clock{margin-top:28px;color:#e3d9bb}#pos{color:#ffa15f}
+input{width:100%;accent-color:#ffa15f;height:36px;margin:0 0 8px}
+button,a{border:0;display:block;text-decoration:none;text-align:center;font:bold 16px monospace;padding:15px 0;flex:1;background:#30312d;color:#fff5dc;border-radius:4px;box-shadow:0 3px #090a09}
+a:active,button:active{transform:translateY(2px)}
+#toggle,#mark{background:#ffa15f;color:#1b1b17}
+#rates a{font-size:14px}#rates .on{box-shadow:inset 0 -3px #ffa15f;color:#ffa15f}
+#mark{width:100%;margin:18px 0}button:disabled{opacity:.45}
+#marks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+small{display:block;line-height:1.5;margin-top:12px;color:#b7b5a6}
+@media(min-width:680px){main{max-width:1100px;grid-template-columns:1fr 1fr;padding:4vw;align-items:center}section{min-width:0}}
+@media(prefers-reduced-motion:reduce){i{animation:none}}

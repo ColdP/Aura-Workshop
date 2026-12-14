@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "aura.theme.interlude",
+  "name": "幕间",
+  "summary": "长节目一键回听，横屏展开唱片墙，夜间收起音量条",
+  "description": "启用后在正在播放界面的界面主题中选择「幕间」。时长至少 10 分钟的曲目优先使用简洁布局，在更多菜单提供后退 15 秒、快进 30 秒、1.25 倍速和 30 分钟定时。其他曲目按横屏、深色、日间的顺序切换。倍速与定时只在点按后改变，退出主题后仍保留。需要支持 scenes 的版本。",
+  "category": "THEME",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minAppVersion": "1.0.2",
+  "author": "Aura Team",
+  "license": "AGPL-3.0-or-later",
+  "tags": [
+    "场景",
+    "长音频",
+    "横屏"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Interlude",
+      "summary": "Replay long tracks, browse a landscape cover wall and hide volume at night",
+      "description": "Select Interlude under Now Playing → Interface Theme. For tracks of 10 minutes or more, More offers −15 s, +30 s, 1.25× and a 30-minute timer. Other tracks follow landscape, dark mode, then daylight. Speed and timer changes require a tap and survive switching themes. Requires scene support."
+    },
+    "ja": {
+      "name": "幕間",
+      "summary": "長い曲の聞き直し、横画面のジャケット一覧、夜間の音量バー非表示",
+      "description": "再生画面のテーマで「幕間」を選択します。10 分以上の曲ではメニューに 15 秒戻る、30 秒進む、1.25 倍速、30 分タイマーを追加します。その他は横画面、ダークモード、昼間の順に切り替わります。速度とタイマーはタップしたときだけ変わり、テーマ変更後も維持されます。シーン対応版が必要です。"
+    }
+  },
+  "payload": {
+    "scenes": [
+      {
+        "when": {
+          "minSeconds": 600
+        },
+        "appearance": {
+          "playerTheme": "MATERIAL",
+          "materialBackground": "BLUR",
+          "coverTheme": "SQUARE",
+          "showAudioInfo": false
+        },
+        "shortcuts": [
+          {
+            "seekSeconds": -15
+          },
+          {
+            "seekSeconds": 30
+          },
+          {
+            "speedPercent": 125
+          },
+          {
+            "sleepMinutes": 30
+          }
+        ]
+      },
+      {
+        "when": {
+          "landscape": true
+        },
+        "appearance": {
+          "playerTheme": "AURORA_BLUR",
+          "coverTheme": "TILED",
+          "showVolume": false
+        }
+      },
+      {
+        "when": {
+          "dark": true
+        },
+        "appearance": {
+          "playerTheme": "BLUR",
+          "playerColorTheme": "DARK",
+          "showVolume": false,
+          "glowProgressStyle": "ONE",
+          "immersiveLyrics": true
+        },
+        "shortcuts": [
+          {
+            "sleepMinutes": 20
+          }
+        ]
+      },
+      {
+        "appearance": {
+          "playerTheme": "AURORA",
+          "coverTheme": "SQUARE",
+          "coverAnimation": "CARD",
+          "glowProgressStyle": "HYPER"
+        }
+      }
+    ]
+  }
+}

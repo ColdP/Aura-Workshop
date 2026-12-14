@@ -6,11 +6,17 @@
 
 ---
 
+## Create plugins with an agent
+
+Copy the entire [aura-workshop-plugin](skills/aura-workshop-plugin/SKILL.md) directory into your agent’s skills folder, including `scripts` and `references`. Validation and packaging use Python 3.9+ and require Pillow for images. Scenes and ZIP Mods require a compatible player build.
+
+> Use `$aura-workshop-plugin` to create a ZIP Mod with a 15-second rewind shortcut for long tracks and a cue-point panel. Deliver and validate the importable file.
+
 ## Highlights
 
-- **Safe Declarative Schema**: All plugins use validated JSON manifests (`schemaVersion: 1`) with strict parameter bounds and zero arbitrary executable code.
+- **JSON and ZIP Mods**. ZIP packages can include native PNG textures and interactive HTML, CSS and JavaScript panels. Import [Spool](plugins/aura.mod.spool/aura.mod.spool.zip), open its panel from More and select the matching theme to apply textures. Only open panels from authors you trust.
 - **Instant Toggle & Clean Rollback**: Install, enable, disable, or update plugins directly from `Settings -> Cutout Ring -> Aura Workshop`. Disabling theme, lyric, or language plugins restores previous user preferences automatically.
-- **Multi-Source & Offline Import**: Built-in support for GitHub Raw and jsDelivr CDN fallback, custom third-party repository URLs, and local `.auraplugin.json` / `.json` file imports.
+- **Multi-Source & Offline Import**: Built-in support for GitHub Raw and jsDelivr CDN fallback, custom third-party repository URLs, and local `.auraplugin.json` / `.json` / `.zip` file imports.
 
 ---
 
