@@ -126,3 +126,16 @@ Use a locale tag and a nonempty string map. The published spec caps the map at 4
   }
 }
 ```
+
+## WIDGET
+
+Use `payload.widget` with the fields below. Each Android home screen instance binds to one enabled plugin. The native host provides a 4×2 player with a track area that opens Now Playing.
+
+| Field | Values |
+| --- | --- |
+| `background`, `foreground`, `accent` | Opaque `#RRGGBB` colors |
+| `showArtwork`, `showProgress` | Booleans. The default is `true` |
+| `subtitle` | `ARTIST` (default), `UP_NEXT`, or `QUALITY`. Missing next track or quality falls back to the artist |
+| `actions` | One to three distinct actions in display order. `PREVIOUS`, `PLAY_PAUSE`, `NEXT`, `FAVORITE`. The first three are the default |
+
+Plain JSON uses a solid background. To package a custom background, place `widget/background.png` beside the root manifest in a ZIP, at most 1024 × 512 pixels, and run the same validator with `--pack`. The archive accepts those two files. Choose artwork and text colors that remain legible with center cropping. [Night Flight](../../../plugins/aura.widget.night-flight/plugin.json) is a complete sample.

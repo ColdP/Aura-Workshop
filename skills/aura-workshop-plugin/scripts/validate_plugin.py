@@ -46,7 +46,9 @@ def validate(files, zipped):
     if "tags" in m:
         require(isinstance(m["tags"], list) and all(text(tag) for tag in m["tags"]), "Invalid tags")
     check_payload(m.get("category"), m.get("payload"))
-    if "modVersion" in m["payload"]:
+    if m["category"] == "WIDGET" and zipped:
+        check_assets(files, widget=True)
+    elif "modVersion" in m["payload"]:
         require(zipped, "Deliver a ZIP for modVersion 1. Pass the source directory with --pack")
         check_assets(files)
     else:
@@ -110,7 +112,7 @@ def main():
             require(sorted(tokens.findall(value)) == sorted(tokens.findall(template[key])),
                     f"Placeholder mismatch in {key}")
     if args.pack:
-        require("modVersion" in m["payload"], "Expected a Mod source directory")
+        require(m["category"] == "WIDGET" or "modVersion" in m["payload"], "Expected a Widget or Mod source directory")
         target = path / (m["id"] + ".zip")
         require(not target.is_symlink(), "Refusing to overwrite a symlink")
         data = pack_bytes(files)

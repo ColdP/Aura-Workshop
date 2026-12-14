@@ -107,7 +107,7 @@
 - **独立云端设置 Tab**：自动在「设置 → 云端」顶部 `SoftGlassHeaderTabs` 中生成独立分页。
 - **全局搜索直达**：自动在全局搜索顶部出现「工坊音源」分段 Tab，支持实时搜歌与一键播放。
 
-客户端内置 `QISHUI_BUILTIN`、`ALIYUN_NAS`、`SUBSONIC`、`WEBDAV` 与通用 `HTTP_JSON` 五种声明式协议执行器：
+客户端内置 `KUGOU_BUILTIN`、`QISHUI_BUILTIN`、`ALIYUN_NAS`、`SUBSONIC`、`WEBDAV` 与通用 `HTTP_JSON` 六种声明式协议执行器：
 - 当 `source.mountAsLocal` 为 `true`（或 `capabilities` 包含 `"local_library"`）时，插件可在详情页一键将云盘 / NAS 音频递归同步并**作为本地音乐挂载**至 Aura「本地」音乐库（支持歌曲、专辑、歌手、文件夹浏览、本地搜索与本地歌单），播放时通过 `aura://workshop/<pluginId>` 自动注入 WebDAV Basic/Bearer 鉴权头或实时换取阿里云盘最新签名直链。
 
 ```json
@@ -144,7 +144,9 @@
 }
 ```
 
-- `protocol`：`QISHUI_BUILTIN`（汽水音乐官方网页登录直连 + 可选自建 API 覆盖）| `SUBSONIC`（OpenSubsonic REST API，自动支持 `/rest/getRandomSongs.view` 首页发现）| `WEBDAV`（标准 PROPFIND 目录浏览）| `HTTP_JSON`（通用 JSON 首页推荐、榜单、搜索与流地址模板映射）。
+- [酷狗音乐](../plugins/aura.source.kugou-music/plugin.json)需要支持 `KUGOU_BUILTIN` 的客户端。使用 `builtinApi: true`，`fields` 为 `["baseUrl", "token"]`，`auth.type` 为 `BEARER`。访客可浏览首页、榜单和歌单，在全局搜索中查找单曲、专辑、歌手与歌单，并可设为默认云端搜索源，播放公开曲目并按录音哈希匹配歌词。兼容的 HTTPS 自建服务可提供扫码登录、会员状态、账号授权播放、云歌单读取和单曲授权下载。参见[酷狗接入说明](../plugins/aura.source.kugou-music/README.md)。
+- 可选自建服务使用 `GET /song/url?hash=<32 位十六进制值>&quality=128`，响应为 `{"url":"https://…"}` 或 `{"url":["https://…"]}`。令牌用于自建服务的请求。曲库、首页和歌词始终直连酷狗，媒体地址需可直接访问。自建服务的音质偏好支持 `128`、`320` 和 `flac`，实际音质和可播范围由服务决定，移动网络仍受 Aura 的音质上限约束。
+- `protocol`：`KUGOU_BUILTIN`（酷狗音乐访客直连）| `QISHUI_BUILTIN`（汽水音乐官方网页登录直连 + 可选自建 API 覆盖）| `SUBSONIC`（OpenSubsonic REST API，自动支持 `/rest/getRandomSongs.view` 首页发现）| `WEBDAV`（标准 PROPFIND 目录浏览）| `HTTP_JSON`（通用 JSON 首页推荐、榜单、搜索与流地址模板映射）。
 - `builtinApi` (`Boolean`, 可选)：声明为 `true` 时支持零配置直连，自建 `baseUrl` 将自动折叠进「高级：自建 API 服务器」按需开启。
 - `source.fields` 与 `source.auth` 同级，声明表单字段名。客户端会读取 `baseUrl`、`username`、`password`、`token`、`rootPath`、`nasRootPath` 等字段名。汽水音乐沿用内置登录。清单中只写字段名，账号信息由用户在客户端填写。
 - `auth.type` 支持 `NONE`、`BASIC`、`BEARER`、`HEADER`、`SUBSONIC_QUERY`、`QISHUI_DIRECT`。阿里云盘与 NAS 专用协议 `ALIYUN_NAS` 使用 `MULTI`。
@@ -288,6 +290,21 @@
 
 - `strings` (`Object<String, String>`, 必填，最多 4000 条)：键名与 Aura Player `languages/example.json` 保持一致，启用后实时叠加到全局 `tr()` 文案查找表。
 
+### 4.5 `WIDGET`（桌面小部件）
+
+`category` 为 `WIDGET`，仍使用清单 schema 1。Android 提供一个 4×2 原生小部件宿主。用户为每个实例选择已启用的插件。停用或卸载后，已添加的小部件显示重新选择入口。
+
+`payload.widget` 支持以下字段，均可省略。
+
+| 字段 | 格式 |
+| --- | --- |
+| `background`、`foreground`、`accent` | `#RRGGBB`，依次控制背景、文字与强调色 |
+| `showArtwork`、`showProgress` | 布尔值，默认都为 `true` |
+| `subtitle` | `ARTIST` 显示歌手，`UP_NEXT` 显示下一首，`QUALITY` 显示音质。缺少对应信息时显示歌手 |
+| `actions` | 1 至 3 个不重复的按钮，支持 `PREVIOUS`、`PLAY_PAUSE`、`NEXT`、`FAVORITE`。默认显示上一首、播放或暂停、下一首 |
+
+纯 JSON 使用背景色。需要自带背景时，ZIP 内放根清单 `plugin.json` 和 `widget/background.png`。背景上限为 1024 × 512 像素，按居中裁切显示。可参考[夜航清单](../plugins/aura.widget.night-flight/plugin.json)和[小部件生成规范](../skills/aura-workshop-plugin/references/payloads.md#widget)。
+
 ---
 
 ## 5. ZIP Mod v1
@@ -299,6 +316,7 @@
 根目录放 `plugin.json`。沿用 schema 1 和 `category: THEME`，并在 `payload` 中设置整数 `modVersion` 为 1。至少包含一张原生材质或 `panel/index.html`。原有静态设置和场景均可一起使用。其他类别也可只将清单放入 ZIP。
 
 - `textures/player.png`、`mini.png` 和 `rear.png` 在对应的原生背景上按比例裁切覆盖。透明度由图片决定。背屏纯黑或息屏模式不加载背屏图。
+- `textures/settings.png` 替换主工具栏独立和组合按钮以及首页侧边栏的设置图标。建议使用透明方形 PNG。旧版客户端会拒绝不认识的资源路径。
 - `textures/play.png`、`pause.png`、`next.png` 和 `previous.png` 作用于使用通用 PlayerButton 的控件。保留原点击范围与无障碍描述。请使用方形透明 PNG。
 - 启用后可从播放器「更多」打开独立面板。可同时启用多个面板。仅选中的界面主题提供原生材质。关闭面板会销毁页面，已执行的原生播放操作继续生效。
 - ZIP 最多 8 MiB、96 项，展开后合计最多 16 MiB。每个资源最多 4 MiB，图片单边最多 4096 像素，总计最多 1200 万像素。文件路径最长 160 字符。使用英文、数字、短横线、下划线和正斜线，不嵌套外层目录。

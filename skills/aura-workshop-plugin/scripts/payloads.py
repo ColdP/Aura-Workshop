@@ -1,4 +1,4 @@
-"""Authoring checks for the five Workshop v1 payloads."""
+"""Authoring checks for the Workshop v1 payloads."""
 import re
 
 from mod_package import require
@@ -146,6 +146,19 @@ def source(payload):
         require(isinstance(mapping, dict) and all(text(v) for v in mapping.values()), "Invalid fieldMap")
 
 
+def widget(payload):
+    keys(payload, ("widget",), "WIDGET")
+    config = payload.get("widget")
+    color = lambda value: isinstance(value, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", value)
+    fields(config, {
+        "background": color, "foreground": color, "accent": color,
+        "showArtwork": bool, "showProgress": bool, "subtitle": "ARTIST UP_NEXT QUALITY",
+        "actions": lambda value: isinstance(value, list) and 1 <= len(value) <= 3
+            and all(action in ("PREVIOUS", "PLAY_PAUSE", "NEXT", "FAVORITE") for action in value)
+            and len(set(value)) == len(value),
+    }, "widget")
+
+
 def check_payload(category, payload):
     require(isinstance(payload, dict) and payload, "Expected nonempty payload")
     if category == "LYRICS":
@@ -155,6 +168,8 @@ def check_payload(category, payload):
         strings = payload.get("strings")
         require(text(payload.get("locale")) and isinstance(strings, dict) and 1 <= len(strings) <= 4000
                 and all(text(k) and isinstance(v, str) for k, v in strings.items()), "Invalid locale or strings")
+    elif category == "WIDGET":
+        widget(payload)
     elif category in ("THEME", "AUDIO", "SOURCE"):
         {"THEME": theme, "AUDIO": audio, "SOURCE": source}[category](payload)
     else:

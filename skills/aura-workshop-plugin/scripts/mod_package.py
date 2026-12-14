@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED, ZIP_STORED
 
 MIB = 1024 ** 2
 PATH = re.compile(
-    r"plugin\.json|textures/(player|mini|rear|play|pause|previous|next)\.png|"
+    r"plugin\.json|widget/background\.png|textures/(player|mini|rear|play|pause|previous|next|settings)\.png|"
     r"panel/([a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(html|js|css|png|jpg|webp|woff2)"
 )
 
@@ -79,9 +79,13 @@ class Panel(HTMLParser):
             require(path in self.files and path != "plugin.json", f"Missing or external panel asset {value!r}")
 
 
-def check_assets(files):
-    require("panel/index.html" in files or any(k.startswith("textures/") for k in files),
-            "Mod requires textures or panel/index.html")
+def check_assets(files, widget=False):
+    if widget:
+        require(set(files) == {"plugin.json", "widget/background.png"}, "Widget ZIP needs only plugin.json and widget/background.png")
+    else:
+        require("widget/background.png" not in files, "Widget backgrounds require category WIDGET")
+        require("panel/index.html" in files or any(k.startswith("textures/") for k in files),
+                "Mod requires textures or panel/index.html")
     if any(k.startswith("panel/") for k in files):
         require("panel/index.html" in files, "Missing panel/index.html")
         parser = Panel(files)
@@ -103,6 +107,8 @@ def check_assets(files):
                 require(max(image.size) <= 4096 and pixels <= 12_000_000, f"Image budget exceeded at {name}")
                 expected = {".png": "PNG", ".jpg": "JPEG", ".webp": "WEBP"}[Path(name).suffix]
                 require(image.format == expected, f"Wrong image format for {name}")
+                if name == "widget/background.png":
+                    require(1 <= image.width <= 1024 and 1 <= image.height <= 512, "Widget background exceeds 1024 × 512")
                 image.verify()
         except (Image.DecompressionBombError, OSError, SyntaxError) as error:
             raise ValueError(f"Invalid image {name}") from error
@@ -110,7 +116,7 @@ def check_assets(files):
 
 def source_files(root):
     paths = [root / "plugin.json"]
-    for folder in ("panel", "textures"):
+    for folder in ("panel", "textures", "widget"):
         base = root / folder
         require(not base.is_symlink(), f"Unexpected symlink {base}")
         paths.extend(sorted(base.rglob("*")))

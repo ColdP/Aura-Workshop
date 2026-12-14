@@ -30,6 +30,7 @@ Keep `schemaVersion: 1`, `category: THEME`, and add `"modVersion": 1` inside `pa
 
 - `textures/player.png`, `mini.png`, `rear.png` overlay the corresponding backgrounds with center crop. Check ink contrast. Rear black/AOD modes skip the overlay.
 - `textures/play.png`, `pause.png`, `previous.png`, `next.png` replace shared PlayerButton icons. Prefer transparent squares. Select the theme in Now Playing to activate textures.
+- `textures/settings.png` replaces the settings icon in the standalone and grouped toolbar buttons and the home sidebar. Use a transparent square with contrast on light and dark surfaces. Older ZIP readers reject unknown paths.
 - `panel/index.html` registers a user-opened More panel on enablement. Several enabled panels can coexist. Closing it destroys its local state. Use local external CSS and JS files. Other allowed panel files are .png, .jpg, .webp, .woff2 and .html. Use relative URLs. No inline styles, inline handlers, network requests, file access, frames or Android bridges. DEX, native libraries and external dependencies are unsupported.
 - Limit names to 160 characters including directories. Use ASCII letters, digits, hyphens and underscores with slash separators and a lowercase extension. Limit the archive to 8 MiB, 96 entries, 16 MiB expanded, 4 MiB per resource, 1 MiB for the manifest, 4096 px per image axis and 12 million pixels total.
 

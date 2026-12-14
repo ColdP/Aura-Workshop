@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "aura.widget.night-flight",
+  "name": "夜航",
+  "summary": "深蓝桌面播放器，可查看下一首、切歌和收藏",
+  "description": "启用后从插件详情添加到桌面。夜航使用专属深蓝材质，显示封面、曲名、播放进度和下一首，提供播放或暂停、下一首和收藏三个操作。点击曲目信息打开正在播放。",
+  "category": "WIDGET",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minAppVersion": "1.0.2",
+  "author": "Aura Team",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/ColdP/Aura-Workshop",
+  "tags": [
+    "桌面",
+    "桌面小部件",
+    "播放器"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Night Flight",
+      "summary": "A twilight player with up-next, skip and favorite controls",
+      "description": "Enable Night Flight and add it to the home screen. The dark blue artwork frames the track cover, title, progress and what plays next. Play or pause, skip and favorite from the widget. Tap the track to open Now Playing."
+    },
+    "ja": {
+      "name": "夜間飛行",
+      "summary": "次の曲、曲送り、お気に入りを備えた夜空色のプレイヤー",
+      "description": "有効にしてホーム画面に追加すると、夜空色の背景にジャケット、曲名、再生位置と次の曲が表示されます。再生・一時停止、曲送り、お気に入りに対応します。曲名をタップすると再生画面が開きます。"
+    }
+  },
+  "payload": {
+    "widget": {
+      "background": "#101729",
+      "foreground": "#F0F5FE",
+      "accent": "#96F8CB",
+      "showArtwork": true,
+      "showProgress": true,
+      "subtitle": "UP_NEXT",
+      "actions": [
+        "FAVORITE",
+        "PLAY_PAUSE",
+        "NEXT"
+      ]
+    }
+  }
+}
