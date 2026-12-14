@@ -15,7 +15,7 @@
 ## 核心特性
 
 - **工坊小部件**。导入[夜航](plugins/aura.widget.night-flight/aura.widget.night-flight.zip)并启用，在插件详情点「添加到桌面」。每个实例可选择不同插件。需要支持 `WIDGET` 的客户端。
-- **[酷狗音乐](plugins/aura.source.kugou-music/plugin.json)**。使用支持 `KUGOU_BUILTIN` 的客户端导入，启用后可在云端设置中切换首页和云端页。支持单曲、歌手、专辑和歌单搜索，以及公开音频与歌词。新版客户端搭配兼容的 HTTPS 自建服务可扫码登录、查看会员状态和读取云歌单。
+- **[酷狗音乐](plugins/aura.source.kugou-music/plugin.json)**。使用支持 `KUGOU_BUILTIN` 的客户端导入，启用后可在云端设置中切换首页和云端页。支持单曲、歌手、专辑和歌单搜索，以及公开音频与歌词。支持酷狗账号直连的客户端可预览扫码登录、会员状态、云歌单和「我喜欢」同步。
 - **JSON 与 ZIP Mod**。保留 JSON 清单，ZIP 还可携带原生界面 PNG 材质与 HTML、CSS、JavaScript 面板。导入[卷带](plugins/aura.mod.spool/aura.mod.spool.zip)后在播放器「更多」中打开面板，选择同名主题应用材质和设置入口图标。只打开可信作者的面板。
 - **即开即用与无损回滚**：在 Aura Player 的「设置 → 挖孔光环 → Aura 工坊」中可一键安装、启用、停用或更新插件；停用主题、歌词或语言包类插件时自动恢复启用前的用户配置。
 - **双端仓库源与离线导入**：默认支持 GitHub Raw 与 jsDelivr CDN 镜像自动回退，也支持在客户端中添加第三方仓库源或直接导入本地 `.auraplugin.json` / `.json` / `.zip` 文件。

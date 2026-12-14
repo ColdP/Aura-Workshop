@@ -107,6 +107,8 @@
 - **独立云端设置 Tab**：自动在「设置 → 云端」顶部 `SoftGlassHeaderTabs` 中生成独立分页。
 - **全局搜索直达**：自动在全局搜索顶部出现「工坊音源」分段 Tab，支持实时搜歌与一键播放。
 
+新增平台音源须提供无需自建 API、代理或配套服务的使用方式，自建接入只能作为可选项。稳定版的基础功能以 Aura Player 原生支持的网易云音乐为验收基准，覆盖登录与会话、首页发现、曲库搜索、专辑／歌手／歌单浏览、授权播放与音质选择、歌词、云端收藏同步和授权离线下载。遵守平台的账号权限、地区和授权限制，注明实际能力、预览状态及尚未验证的功能。
+
 客户端内置 `KUGOU_BUILTIN`、`QISHUI_BUILTIN`、`ALIYUN_NAS`、`SUBSONIC`、`WEBDAV` 与通用 `HTTP_JSON` 六种声明式协议执行器：
 - 当 `source.mountAsLocal` 为 `true`（或 `capabilities` 包含 `"local_library"`）时，插件可在详情页一键将云盘 / NAS 音频递归同步并**作为本地音乐挂载**至 Aura「本地」音乐库（支持歌曲、专辑、歌手、文件夹浏览、本地搜索与本地歌单），播放时通过 `aura://workshop/<pluginId>` 自动注入 WebDAV Basic/Bearer 鉴权头或实时换取阿里云盘最新签名直链。
 
@@ -144,9 +146,9 @@
 }
 ```
 
-- [酷狗音乐](../plugins/aura.source.kugou-music/plugin.json)需要支持 `KUGOU_BUILTIN` 的客户端。使用 `builtinApi: true`，`fields` 为 `["baseUrl", "token"]`，`auth.type` 为 `BEARER`。访客可浏览首页、榜单和歌单，在全局搜索中查找单曲、专辑、歌手与歌单，并可设为默认云端搜索源，播放公开曲目并按录音哈希匹配歌词。兼容的 HTTPS 自建服务可提供扫码登录、会员状态、账号授权播放、云歌单读取和单曲授权下载。参见[酷狗接入说明](../plugins/aura.source.kugou-music/README.md)。
+- [酷狗音乐](../plugins/aura.source.kugou-music/plugin.json)需要支持 `KUGOU_BUILTIN` 的客户端。使用 `builtinApi: true`，`fields` 为 `["baseUrl", "token"]`，`auth.type` 为 `BEARER`。访客可浏览首页、榜单和歌单，在全局搜索中查找单曲、专辑、歌手与歌单，并可设为默认云端搜索源，播放公开曲目并按录音哈希匹配歌词。支持酷狗账号直连的客户端可预览扫码登录、会员状态、账号授权播放、读取云歌单和同步「我喜欢」。HTTPS 自建服务可以作为可选接入方式。直连离线下载尚未接入，支持独立下载授权的可选服务可提供离线下载。参见[酷狗接入说明](../plugins/aura.source.kugou-music/README.md)。
 - 可选自建服务使用 `GET /song/url?hash=<32 位十六进制值>&quality=128`，响应为 `{"url":"https://…"}` 或 `{"url":["https://…"]}`。令牌用于自建服务的请求。曲库、首页和歌词始终直连酷狗，媒体地址需可直接访问。自建服务的音质偏好支持 `128`、`320` 和 `flac`，实际音质和可播范围由服务决定，移动网络仍受 Aura 的音质上限约束。
-- `protocol`：`KUGOU_BUILTIN`（酷狗音乐访客直连）| `QISHUI_BUILTIN`（汽水音乐官方网页登录直连 + 可选自建 API 覆盖）| `SUBSONIC`（OpenSubsonic REST API，自动支持 `/rest/getRandomSongs.view` 首页发现）| `WEBDAV`（标准 PROPFIND 目录浏览）| `HTTP_JSON`（通用 JSON 首页推荐、榜单、搜索与流地址模板映射）。
+- `protocol`：`KUGOU_BUILTIN`（酷狗音乐直连，账号功能取决于客户端版本）| `QISHUI_BUILTIN`（汽水音乐官方网页登录直连 + 可选自建 API 覆盖）| `SUBSONIC`（OpenSubsonic REST API，自动支持 `/rest/getRandomSongs.view` 首页发现）| `WEBDAV`（标准 PROPFIND 目录浏览）| `HTTP_JSON`（通用 JSON 首页推荐、榜单、搜索与流地址模板映射）。
 - `builtinApi` (`Boolean`, 可选)：声明为 `true` 时支持零配置直连，自建 `baseUrl` 将自动折叠进「高级：自建 API 服务器」按需开启。
 - `source.fields` 与 `source.auth` 同级，声明表单字段名。客户端会读取 `baseUrl`、`username`、`password`、`token`、`rootPath`、`nasRootPath` 等字段名。汽水音乐沿用内置登录。清单中只写字段名，账号信息由用户在客户端填写。
 - `auth.type` 支持 `NONE`、`BASIC`、`BEARER`、`HEADER`、`SUBSONIC_QUERY`、`QISHUI_DIRECT`。阿里云盘与 NAS 专用协议 `ALIYUN_NAS` 使用 `MULTI`。

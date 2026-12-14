@@ -93,10 +93,10 @@
     {
       "id": "aura.source.kugou-music",
       "name": "酷狗音乐",
-      "summary": "酷狗曲库与访客播放，兼容自建服务的扫码、会员与云歌单",
+      "summary": "内置酷狗扫码登录、会员状态和云歌单",
       "category": "SOURCE",
-      "version": "1.1.0",
-      "versionCode": 2,
+      "version": "1.2.0-beta.1",
+      "versionCode": 3,
       "author": "Aura Team",
       "tags": [
         "酷狗音乐",
@@ -104,16 +104,16 @@
         "排行榜",
         "歌词"
       ],
-      "sizeBytes": 2945,
+      "sizeBytes": 2817,
       "verified": false,
       "i18n": {
         "en": {
           "name": "KuGou Music",
-          "summary": "Browse KuGou as a guest or connect an account through a compatible self-hosted service"
+          "summary": "Built-in KuGou sign-in, membership status and cloud playlists"
         },
         "ja": {
           "name": "酷狗音楽",
-          "summary": "酷狗の公開曲を再生。対応する自前サービスでアカウント、会員情報、プレイリストを利用"
+          "summary": "酷狗への直接ログイン、会員情報、クラウドプレイリストに対応"
         }
       },
       "manifestPath": "plugins/aura.source.kugou-music/plugin.json"

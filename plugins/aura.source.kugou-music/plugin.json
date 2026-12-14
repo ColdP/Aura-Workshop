@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "id": "aura.source.kugou-music",
   "name": "酷狗音乐",
-  "summary": "酷狗曲库与访客播放，兼容自建服务的扫码、会员与云歌单",
-  "description": "使用支持 KUGOU_BUILTIN 的 Aura Player 导入。访客可搜索单曲、专辑、歌手和歌单，浏览首页与榜单，并播放公开曲目。新版客户端搭配兼容的 HTTPS 自建服务，可扫码登录、查看会员状态、播放账号有权访问的曲目，并读取自建和收藏的云歌单。单曲离线下载需要服务单独返回下载授权。",
+  "summary": "内置酷狗扫码登录、会员状态和云歌单",
+  "description": "使用包含酷狗直连功能的 Aura Player。无需填写自建服务，访客可以搜索曲库、浏览榜单和播放公开曲目。扫码登录后可请求账号授权的播放音质、读取自建和收藏歌单，并同步「我喜欢」。账号功能处于预览阶段，离线下载目前只适用于实现独立下载授权接口的可选服务。",
   "category": "SOURCE",
-  "version": "1.1.0",
-  "versionCode": 2,
+  "version": "1.2.0-beta.1",
+  "versionCode": 3,
   "minAppVersion": "1.0.2",
   "author": "Aura Team",
   "license": "AGPL-3.0-or-later",
@@ -20,13 +20,13 @@
   "i18n": {
     "en": {
       "name": "KuGou Music",
-      "summary": "Browse KuGou as a guest or connect an account through a compatible self-hosted service",
-      "description": "Import with a build of Aura Player that supports KUGOU_BUILTIN. Guests can browse charts, search songs, albums, artists and playlists, and play public tracks. A compatible HTTPS service enables QR sign-in, membership status, account-authorized playback, and read-only cloud playlists in the updated client. Offline track downloads require separate authorization from the service."
+      "summary": "Built-in KuGou sign-in, membership status and cloud playlists",
+      "description": "Use an Aura Player build with direct KuGou support. Guests can search, browse charts, and play public tracks without setting up a server. QR sign-in enables account-authorized quality requests, created and saved playlists, and Favorites sync. Account features are in preview. Offline downloads currently require an optional service that provides separate download authorization."
     },
     "ja": {
       "name": "酷狗音楽",
-      "summary": "酷狗の公開曲を再生。対応する自前サービスでアカウント、会員情報、プレイリストを利用",
-      "description": "KUGOU_BUILTIN 対応の Aura Player で読み込んでください。ゲストは曲・アルバム・歌手・プレイリストの検索、ランキングの閲覧、公開曲の再生ができます。対応する HTTPS サービスと新版クライアントで、QR ログイン、会員情報、権限のある楽曲の再生、クラウドプレイリストの閲覧を利用できます。楽曲のダウンロードには別途サービスの許可が必要です。"
+      "summary": "酷狗への直接ログイン、会員情報、クラウドプレイリストに対応",
+      "description": "酷狗への直接接続に対応する Aura Player を使用してください。サーバーの設定なしで曲の検索、ランキングの閲覧、公開曲の再生ができます。QR ログインで会員状態に応じた音質のリクエスト、プレイリスト、お気に入り同期を利用できます。アカウント機能はプレビューです。現在、ダウンロードには別途許可を返す自前サービスが必要です。"
     }
   },
   "payload": {
@@ -50,7 +50,7 @@
         "login",
         "membership",
         "cloud_playlists",
-        "authorized_download"
+        "cloud_favorites"
       ],
       "auth": {
         "type": "BEARER",
@@ -62,5 +62,5 @@
       ]
     }
   },
-  "changelog": "新增兼容 HTTPS 自建服务的酷狗扫码、会员状态、云歌单读取和授权下载。账号功能需要新版客户端。"
+  "changelog": "接入客户端内置扫码、会员和云歌单，支持同步「我喜欢」。自建服务为可选兼容方式。"
 }
