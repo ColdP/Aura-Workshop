@@ -122,7 +122,7 @@ def source(payload):
     keys(src, ("protocol", "providerId", "displayName", "baseUrl", "capabilities", "fields",
                "builtinApi", "mountAsLocal", "auth", "endpoints"), "source")
     proto = src.get("protocol")
-    require(proto in ("HTTP_JSON", "SUBSONIC", "WEBDAV", "ALIYUN_NAS", "QISHUI_BUILTIN"), "Unknown protocol")
+    require(proto in ("HTTP_JSON", "SUBSONIC", "WEBDAV", "ALIYUN_NAS", "QISHUI_BUILTIN", "KUGOU_BUILTIN"), "Unknown protocol")
     auth = src.get("auth", {})
     keys(auth, ("type", "headerName", "fields"), "auth")
     types = ["NONE", "BASIC", "BEARER", "HEADER", "SUBSONIC_QUERY", "QISHUI_DIRECT"]

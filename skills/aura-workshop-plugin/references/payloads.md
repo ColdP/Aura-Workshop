@@ -4,7 +4,9 @@ Use the section for the selected category. These examples show the object that g
 
 ## SOURCE
 
-Choose a protocol the target client already implements. Use `SUBSONIC` for OpenSubsonic servers, `WEBDAV` for PROPFIND directory browsing, and `HTTP_JSON` for a documented JSON API. `QISHUI_BUILTIN` and `ALIYUN_NAS` use provider-specific implementations. For these, start from the corresponding [Workshop manifests](https://github.com/ColdP/Aura-Workshop/tree/main/plugins).
+KuGou requires a client with `KUGOU_BUILTIN`. Follow `plugins/aura.source.kugou-music/plugin.json` and declare `builtinApi: true`, `fields: ["baseUrl", "token"]` and Bearer auth. Guest access includes public streams, lyrics, charts, playlists, albums and artist tracks. The optional resolver handles only `GET /song/url?hash=<32 hex digits>&quality=128` and returns a URL string or array under `url`. The token belongs to that resolver. The client can request `128`, `320` or `flac` and respects the cellular quality cap. Actual playback quality and availability depend on the configured server. The updated client also supports QR sign-in, membership status and read-only cloud playlists through a compatible HTTPS service. Playback depends on the account’s rights, and a separate endpoint must confirm download authorization. See the [KuGou integration contract](../../../plugins/aura.source.kugou-music/README.md).
+
+Choose a protocol the target client already implements. Use `SUBSONIC` for OpenSubsonic servers, `WEBDAV` for PROPFIND directory browsing, and `HTTP_JSON` for a documented JSON API. `QISHUI_BUILTIN`, `KUGOU_BUILTIN` and `ALIYUN_NAS` use provider-specific implementations. For these, start from the corresponding [Workshop manifests](https://github.com/ColdP/Aura-Workshop/tree/main/plugins).
 
 ```json
 {

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "aura.source.kugou-music",
+  "name": "酷狗音乐",
+  "summary": "酷狗曲库与访客播放，兼容自建服务的扫码、会员与云歌单",
+  "description": "使用支持 KUGOU_BUILTIN 的 Aura Player 导入。访客可搜索单曲、专辑、歌手和歌单，浏览首页与榜单，并播放公开曲目。新版客户端搭配兼容的 HTTPS 自建服务，可扫码登录、查看会员状态、播放账号有权访问的曲目，并读取自建和收藏的云歌单。单曲离线下载需要服务单独返回下载授权。",
+  "category": "SOURCE",
+  "version": "1.1.0",
+  "versionCode": 2,
+  "minAppVersion": "1.0.2",
+  "author": "Aura Team",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/ColdP/Aura-Workshop",
+  "tags": [
+    "酷狗音乐",
+    "歌单",
+    "排行榜",
+    "歌词"
+  ],
+  "i18n": {
+    "en": {
+      "name": "KuGou Music",
+      "summary": "Browse KuGou as a guest or connect an account through a compatible self-hosted service",
+      "description": "Import with a build of Aura Player that supports KUGOU_BUILTIN. Guests can browse charts, search songs, albums, artists and playlists, and play public tracks. A compatible HTTPS service enables QR sign-in, membership status, account-authorized playback, and read-only cloud playlists in the updated client. Offline track downloads require separate authorization from the service."
+    },
+    "ja": {
+      "name": "酷狗音楽",
+      "summary": "酷狗の公開曲を再生。対応する自前サービスでアカウント、会員情報、プレイリストを利用",
+      "description": "KUGOU_BUILTIN 対応の Aura Player で読み込んでください。ゲストは曲・アルバム・歌手・プレイリストの検索、ランキングの閲覧、公開曲の再生ができます。対応する HTTPS サービスと新版クライアントで、QR ログイン、会員情報、権限のある楽曲の再生、クラウドプレイリストの閲覧を利用できます。楽曲のダウンロードには別途サービスの許可が必要です。"
+    }
+  },
+  "payload": {
+    "source": {
+      "providerId": "kugou-music",
+      "protocol": "KUGOU_BUILTIN",
+      "builtinApi": true,
+      "displayName": "酷狗音乐",
+      "baseUrl": "",
+      "capabilities": [
+        "home",
+        "cloud_hub",
+        "charts",
+        "search",
+        "albums",
+        "artists",
+        "playlists",
+        "stream",
+        "artwork",
+        "lyrics",
+        "login",
+        "membership",
+        "cloud_playlists",
+        "authorized_download"
+      ],
+      "auth": {
+        "type": "BEARER",
+        "headerName": "Authorization"
+      },
+      "fields": [
+        "baseUrl",
+        "token"
+      ]
+    }
+  },
+  "changelog": "新增兼容 HTTPS 自建服务的酷狗扫码、会员状态、云歌单读取和授权下载。账号功能需要新版客户端。"
+}
